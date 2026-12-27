@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constructing a TTT diagram for polymer crystallization | MTRL 378</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1180px;margin:auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}h2{font-size:18px;margin:8px 0}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.control{flex:1 1 180px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button,select{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.control select{width:100%;margin-top:3px}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state span:empty{display:none}.two,.three,.mdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}.three,.mdgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mdgrid .full{grid-column:span 3}.plot{display:block;width:100%;height:auto}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:14px}.plot .annotation{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.legend{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:2px 0 9px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}figure{margin:0;text-align:center}figure img,canvas{width:100%;height:auto;max-width:420px;display:block;margin:auto}figure img{border:1px solid #cbd6dc}figcaption{font-size:13px;color:#526570;margin-top:5px}.bar{display:block;width:100%;height:auto}.summary{font-size:14px;margin:10px 0 0;padding:12px;background:#f7f9fa;border-radius:6px}.summary table{border-collapse:collapse;width:100%}.summary td,.summary th{padding:5px 8px;text-align:right;border-bottom:1px solid #dee6eb}.summary td:first-child,.summary th:first-child{text-align:left}.group-title{font-weight:600;color:#3e5566;margin:5px 0;text-align:center}.compact{font-size:13px}.muted{color:#526570}@media(max-width:850px){.three,.mdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mdgrid .full{grid-column:span 2}}@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.two,.three,.mdgrid{grid-template-columns:1fr;gap:4px}.mdgrid .full{grid-column:span 1}.legend{font-size:12px}} .schematic{margin-top:-5px} .chartnote{font:13px/1.4 system-ui, sans-serif;color:#526570;text-align:center;margin:0 0 4px}.diagnostics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin-top:12px;background:#f7f9fa;border-radius:6px;padding:10px 12px;font-size:13px;font-variant-numeric:tabular-nums}.diagnostics span{min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+.toolbar button.primary{background:#24577d;color:white;border-color:#24577d}.toolbar button.primary:hover{background:#1a4765}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:default}.plot-wrap{min-width:0}.warning{color:#8c391f;font-weight:600;background:#fff2e4;border:1px solid #ead1b7;padding:9px 12px;border-radius:6px;margin-top:10px;font-size:14px}.legend .dashed{display:inline-block;width:20px;height:0;border-top:2px dashed #687681;margin-right:6px;vertical-align:middle}.legend .dotted{display:inline-block;width:20px;height:0;border-top:2px dotted #687681;margin-right:6px;vertical-align:middle}.legend .cross{display:inline-block;font-size:20px;color:#222;line-height:12px;margin-right:5px}.legend .nucleation-dashed{display:inline-block;width:20px;height:0;border-top:2px dashed #bc5a35;margin-right:6px;vertical-align:middle}
+</style></head><body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 3, Topic 3</div><h1>Constructing a TTT diagram for polymer crystallization</h1><p>Vary temperature, holding time and the number density of spherulite nuclei. Compare the TTT diagram with the isothermal crystallization curve at the selected temperature.</p><section class="experiment"><div class="toolbar"><div class="control"><div class="slider-line"><label for="temperature">Isothermal temperature (°C)</label><output id="temperaturev"></output></div><input id="temperature" type="range" min="70" max="275" value="175" step="1"><div class="endpoints"><span>70</span><span>275</span></div></div><div class="control"><div class="slider-line"><label for="hold">Holding time (s; logarithmic)</label><output id="holdv"></output></div><input id="hold" type="range" min="0" max="8" value="1.8" step="0.05"><div class="endpoints"><span>1 s</span><span>10⁸ s</span></div></div><div class="control"><div class="slider-line"><label for="density">Nuclei / m³ (logarithmic)</label><output id="densityv"></output></div><input id="density" type="range" min="12" max="17" value="15" step="0.25"><div class="endpoints"><span>10¹²</span><span>10¹⁷</span></div></div></div><div class="state" aria-live="polite"><span id="progress"></span><span id="speed"></span><span id="half"></span><span id="nose"></span></div><div class="two"><svg id="ttt" class="plot" role="img" aria-label="ttt graph" viewBox="0 0 650 445"></svg><svg id="isothermal" class="plot" role="img" aria-label="isothermal graph" viewBox="0 0 650 445"></svg></div><div class="legend"><span><i class="swatch" style="background:#2686a7"></i>1% progress</span><span><i class="swatch" style="background:#654897"></i>50% progress</span><span><i class="swatch" style="background:#d28435"></i>99% progress</span><span><i class="cross">×</i>Selected holding time</span></div></section><p class="note">Representative PET parameters and the original Hoffman–Lauritzen growth law are used with site-saturated spherical JMAK kinetics (n = 3). Crystallization progress is relative to the final extent of primary crystallization, not absolute crystalline fraction. The curves and absolute times are illustrative, not fitted to a particular PET grade.</p><section class="questions"><h2>As you explore, consider:</h2><ul><li>Why is crystallization slow near both the melting and glass transition temperatures?</li><li>How does increasing the nucleation-site density shift the TTT diagram?</li><li>How could the TTT diagram help you choose a cooling strategy to retain a largely amorphous component?</li></ul></section><noscript>Enable JavaScript to use the experiment.</noscript></main><script id="data" type="application/json">{}</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent);
+const BLUE="#2674ad",RED="#b13e52",GREEN="#27805b",PURPLE="#8755a1",ORANGE="#c17a25",GRAY="#687681",DARK="#214e78";
+const fmt=(x,n=3)=>Number(x).toFixed(n),pc=x=>fmt(x*100,1)+"%",clip=(x,a,b)=>Math.max(a,Math.min(x,b)),lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function interp(x,a,b){let j=a.findIndex(v=>v>=x);if(j<=0)return j===0?b[0]:b.at(-1);let w=(x-a[j-1])/(a[j]-a[j-1]);return b[j-1]+w*(b[j]-b[j-1]);}
+function rng(v,pad=.08){let a=v.filter(Number.isFinite),lo=Math.min(...a),hi=Math.max(...a),d=Math.max((hi-lo)*pad,.00001);return [lo-d,hi+d]}
+function ticks(lo,hi,n=5){let a=Math.min(lo,hi),b=Math.max(lo,hi),raw=(b-a)/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*p>=raw)*p,o=[];for(let x=Math.ceil(a/s)*s;x<=b+s*1e-8;x+=s)o.push(+x.toPrecision(8));return o}
+function text(x,y,s,cls="tick",anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
+function line(x1,y1,x2,y2,c="#dce4e9",w=1,dash="",alpha=1){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+function rect(x,y,w,h,c,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+extra+'/>'}
+function plot(id,opt){
+ let {xr,yr,title="",xl="",yl="",xt=null,yt=null,xlabels=null,ylabels=null}=opt,el=$(id),[,,W,H]=el.getAttribute("viewBox").split(/\s+/).map(Number),l=77,r=W-20,t=title?35:20,b=H-57,
+ X=x=>l+(r-l)*(x-xr[0])/(xr[1]-xr[0]),Y=y=>b-(b-t)*(y-yr[0])/(yr[1]-yr[0]);
+ let o=text((l+r)/2,18,title,"title")+rect(l,t,r-l,b-t,"#fff")+'<defs><clipPath id="clip-'+id+'">'+rect(l,t,r-l,b-t,"white")+'</clipPath></defs>';
+ function grid(){for(let x of xt||ticks(...xr)){o+=line(X(x),t,X(x),b)+text(X(x),b+19,xlabels?.[x]??x)}
+ for(let y of yt||ticks(...yr)){o+=line(l,Y(y),r,Y(y))+text(l-8,Y(y)+4,ylabels?.[y]??y,"tick","end")}
+ o+=line(l,t,l,b,"#81939e",1.2)+line(l,b,r,b,"#81939e",1.2)+text((l+r)/2,H-10,xl,"axis-label")+'<text transform="translate(18 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(yl)+'</text>';
+ o+='<g clip-path="url(#clip-'+id+')">';}
+ function curve(points,c=BLUE,w=2.5,dash="",alpha=1){let d="",start=true;for(let p of points){if(!p||!p.every(Number.isFinite)){start=true;continue}d+=(start?"M":" L")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2);start=false;}o+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+ function v(x,c=GRAY,d="5 4"){o+=line(X(x),t,X(x),b,c,1.4,d)}
+ function h(y,c=GRAY,d="5 4"){o+=line(l,Y(y),r,Y(y),c,1.4,d)}
+ function dot(x,y,c=BLUE,rad=4,stroke="#fff"){o+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+rad+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="1.2"/>'}
+ function label(x,y,s,c="#34434b",anchor="middle"){o+=text(X(x),Y(y),s,"annotation",anchor,'style="fill:'+c+'"')}
+ function band(x,lo,hi,c){let p=x.map((v,i)=>[X(v),Y(lo[i])]).concat(x.map((v,i)=>[X(v),Y(hi[i])]).reverse());o+='<polygon points="'+p.map(v=>v.join(",")).join(" ")+'" fill="'+c+'" opacity=".15"/>'}
+ function shade(x1,x2,c,alpha=.12){o+=rect(X(Math.min(x1,x2)),t,Math.abs(X(x2)-X(x1)),b-t,c,'opacity="'+alpha+'"')}
+ function area(points,c=BLUE,baseline=0,alpha=.13){if(!points.length)return;let a=[[points[0][0],baseline],...points,[points.at(-1)[0],baseline]];o+='<polygon points="'+a.map(v=>X(v[0])+","+Y(v[1])).join(" ")+'" fill="'+c+'" opacity="'+alpha+'"/>'}
+ function bars(edges,counts,c=BLUE,alpha=.7){for(let i=0;i<counts.length;i++){let x=X(edges[i]),w=X(edges[i+1])-x,y=Y(counts[i]),h=Y(0)-y;if(h>0)o+=rect(x,y,w,h,c,'opacity="'+alpha+'" stroke="white" stroke-width=".35"')}}
+ function arrow(x,y1,y2,c=PURPLE,w=2){let a=Y(y1),b=Y(y2),px=X(x),d=Math.sign(b-a);if(Math.abs(b-a)<2)return;o+=line(px,a,px,b,c,w);if(Math.abs(b-a)>9){const h=Math.min(7,Math.abs(a-b)/3);o+='<path d="M '+(px-4)+' '+(a+d*h)+' L '+px+' '+a+' L '+(px+4)+' '+(a+d*h)+' M '+(px-4)+' '+(b-d*h)+' L '+px+' '+b+' L '+(px+4)+' '+(b-d*h)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'}}
+ function cross(x,y,c="#222222",r=5){const a=X(x),b=Y(y);o+=line(a-r,b-r,a+r,b+r,c,2)+line(a-r,b+r,a+r,b-r,c,2)}
+ function finish(){el.innerHTML=o+'</g>'}
+ return {grid,curve,v,h,dot,label,band,area,shade,bars,arrow,cross,finish,X,Y}
+}
+function value(id,output,val){$(output).textContent=val;$(id).setAttribute("aria-valuetext",val)}
+function play(slider,button,render,delay=150){let timer=null;let stop=()=>{if(timer!==null)clearInterval(timer);timer=null;$(button).textContent="Play"};$(button).addEventListener("click",()=>{if(timer!==null){stop();return}if(+$(slider).value>=+$(slider).max)$(slider).value=0;render();$(button).textContent="Pause";timer=setInterval(()=>{if(+$(slider).value>=+$(slider).max){stop();return}$(slider).value=+$(slider).value+1;render()},delay)});return stop;}
+function points(x,y){return x.map((v,i)=>[v,y[i]])}
+// Site-saturated spherical crystallization and representative PET
+// Hoffman–Lauritzen parameters from the notebook.
+const PET={Tg:69+273.15,Tm:280+273.15,Tinf:69+273.15-30,Rg:8.314,U:6276,Kg:2.70e5,vmax:100e-9,n:3};
+function logGrowthFactor(T){
+ let f=2*T/(PET.Tm+T);
+ return -PET.U/(PET.Rg*(T-PET.Tinf))-PET.Kg/(T*(PET.Tm-T)*f);
+}
+const PET_GRID=Array.from({length:2000},(_,i)=>PET.Tg+.1+(PET.Tm-.1-(PET.Tg+.1))*i/1999);
+const LOG_FACTOR_MAX=Math.max(...PET_GRID.map(logGrowthFactor));
+function logVelocity(T){return Math.log(PET.vmax)+logGrowthFactor(T)-LOG_FACTOR_MAX}
+function petLogK(T,Ns){return Math.log(4*Math.PI/3)+Math.log(Ns)+3*logVelocity(T)}
+function logTimeForFraction(lnK,X){return (Math.log(-Math.log1p(-X))-lnK)/(PET.n*Math.LN10)}
+function transformedFraction(lnK,logt){return -Math.expm1(-Math.exp(Math.max(-700,Math.min(50,lnK+PET.n*Math.LN10*logt))))}
+if(typeof module!=='undefined')module.exports={PET,PET_GRID,LOG_FACTOR_MAX,logGrowthFactor,logVelocity,petLogK,logTimeForFraction,transformedFraction};
+
+const F=[.01,.5,.99],COLORS=['#2686a7','#654897','#d28435'];
+const sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const pow10=n=>'10'+String(n).split('').map(c=>sup[c]||c).join('');
+const ticksLog=[0,2,4,6,8],labelsLog=Object.fromEntries(ticksLog.map(t=>[t,pow10(t)]));
+let holdTime=60; // preserve notebook initial value, then original 0.05-decade steps
+function render(){
+ const Tc=+$('temperature').value,T=Tc+273.15,Ns=10**+$('density').value,logt=Math.log10(holdTime),lnK=petLogK(T,Ns),X=transformedFraction(lnK,logt),v=Math.exp(logVelocity(T));
+ value('temperature','temperaturev',Tc+' °C');value('hold','holdv',holdTime.toExponential(2)+' s');value('density','densityv',Ns.toExponential(2)+' m⁻³');
+ $('progress').textContent='Crystallization progress: '+pc(X);
+ $('speed').textContent='Growth velocity: '+Number((v*1e9).toPrecision(3))+' nm/s';
+ const lt50=logTimeForFraction(lnK,.5);$('half').innerHTML='t₅₀ = '+(lt50<100?(10**lt50).toExponential(2):'10<sup>'+fmt(lt50,1)+'</sup>')+' s';
+ const lks=PET_GRID.map(t=>petLogK(t,Ns)),l50=lks.map(v=>logTimeForFraction(v,.5)),nose=l50.indexOf(Math.min(...l50)),noseT=PET_GRID[nose]-273.15;
+ $('nose').textContent='50% nose: '+fmt(noseT,1)+' °C';
+ let a=plot('ttt',{xr:[0,8],yr:[60,290],title:'PET: isothermal TTT diagram',xl:'Time (s)',yl:'Temperature (°C)',xt:ticksLog,xlabels:labelsLog,yt:[70,100,150,200,250,280]});
+ a.grid();for(let i=0;i<F.length;i++){
+  const fraction=F[i],lt=lks.map(v=>logTimeForFraction(v,fraction));
+  a.curve(PET_GRID.map((t,j)=>[clip(lt[j],-2,10),t-273.15]),COLORS[i],2.6);
+  const lts=logTimeForFraction(lnK,fraction);
+  if(lts>=0&&lts<=8)a.dot(lts,Tc,COLORS[i],4.4);
+ }
+ a.h(PET.Tm-273.15,'#b35c32','5 4');a.h(PET.Tg-273.15,'#4477aa','5 4');
+ a.label(.15,270,'Tₘ⁰','#b35c32','start');a.label(.15,76,'Tg','#4477aa','start');
+ a.h(Tc,GRAY,'2 4');a.dot(l50[nose],noseT,'white',5.4,COLORS[1]);
+ a.label(l50[nose]-.15,noseT-7,'Nose',COLORS[1],'end');
+ a.cross(logt,Tc,'#111',5);a.finish();
+ let b=plot('isothermal',{xr:[0,8],yr:[0,1.04],title:'Isothermal crystallization at '+Tc+' °C',xl:'Time (s)',yl:'Relative crystallization progress',xt:ticksLog,xlabels:labelsLog,yt:[0,.2,.4,.6,.8,1]});
+ b.grid();let ts=lin(0,8,600);b.curve(ts.map(t=>[t,transformedFraction(lnK,t)]),'#345a78',2.8);
+ for(let i=0;i<F.length;i++){let lts=logTimeForFraction(lnK,F[i]);if(lts>=0&&lts<=8)b.dot(lts,F[i],COLORS[i],4.4)}
+ b.v(logt,GRAY,'2 4');b.cross(logt,X,'#111',5);b.finish();
+}
+$('temperature').addEventListener('input',render);$('density').addEventListener('input',render);
+$('hold').addEventListener('input',()=>{holdTime=10**+$('hold').value;render()});
+render();
+})();</script></body></html>

@@ -74,32 +74,12 @@
       {
         "heading": "Interactive 2 — From common tangents to microstructures",
         "path": "module1/M1T5_experiment_2_AgCu_phase_diagram.html",
-        "link_text": "Launch Ag–Cu phase diagram experiment",
-        "replace_text": [
-          {
-            "old": "Choose an experimental alloy composition and turn on **Show micrograph** to compare the phase diagram with an experimental microstructure after solidification.",
-            "new": "Choose an alloy composition and show its cooling path on the phase diagram. The experimental micrographs remain in the course notebook; the public standalone demonstration contains the thermodynamic plots."
-          },
-          {
-            "old": "The left panel shows the free energies at the selected temperature; the middle panel records the contact compositions over the full temperature range.",
-            "new": "The left panel shows the free energies at the selected temperature; the right panel records the contact compositions over the full temperature range."
-          }
-        ]
+        "link_text": "Launch Ag–Cu phase diagram experiment"
       },
       {
         "heading": "Interactive 3 — Explore the Cu–Nb free energies and microstructures",
         "path": "module1/M1T5_experiment_3_CuNb_phase_diagram.html",
-        "link_text": "Launch Cu–Nb phase diagram experiment",
-        "replace_text": [
-          {
-            "old": "Use the micrograph selector to compare the supplied Cu–Nb images at different nominal Nb contents.",
-            "new": "The experimental Cu–Nb images remain in the course notebook; the public standalone demonstration contains the free-energy curves and phase diagram."
-          },
-          {
-            "old": "How does increasing the nominal Nb content change the relative amounts and arrangement of the regions visible in the micrographs?",
-            "new": "How should increasing the Nb content change the equilibrium relative amounts of FCC and BCC? Compare with the experimental images if available."
-          }
-        ]
+        "link_text": "Launch Cu–Nb phase diagram experiment"
       }
     ],
     "M1T6": [
@@ -157,6 +137,63 @@
         "link_text": "Launch JMAK fitting experiment"
       }
     ],
+    "M1T8": [
+      {
+        "heading": "3. Calculation exercises",
+        "path": "module1/M1T8_practice_index.html",
+        "link_text": "Open all Module 1 calculation exercises",
+        "replace_text": [
+          {
+            "old": "Run the setup cell below once, then run the exercise cells.",
+            "new": "Open the Module 1 practice index, or use the launch link under the exercise you want to attempt."
+          },
+          {
+            "old": "This notebook uses NumPy, Matplotlib and ipywidgets, as in the other course notebooks. In Colab the setup enables the widget manager.",
+            "new": "These exercises run directly in your browser; no Python or Colab setup is required."
+          }
+        ]
+      },
+      {
+        "heading": "Exercise 1. Driving force for solidification (M1T1)",
+        "path": "module1/M1T8_practice_01_solidification.html",
+        "link_text": "Launch practice: Driving force for solidification"
+      },
+      {
+        "heading": "Exercise 2. Entropy of mixing and chemical potential (M1T2)",
+        "path": "module1/M1T8_practice_02_ideal.html",
+        "link_text": "Launch practice: Entropy of mixing and chemical potential"
+      },
+      {
+        "heading": "Exercise 3. Regular solution: mixing and the critical temperature (M1T3)",
+        "path": "module1/M1T8_practice_03_regular.html",
+        "link_text": "Launch practice: Regular solution: mixing and the critical temperature"
+      },
+      {
+        "heading": "Exercise 4. Composition conversion and the lever rule (M1T4–M1T5)",
+        "path": "module1/M1T8_practice_04_lever.html",
+        "link_text": "Launch practice: Composition conversion and the lever rule"
+      },
+      {
+        "heading": "Exercise 5. Reading the Ag–Cu phase diagram (M1T5)",
+        "path": "module1/M1T8_practice_05_agcu.html",
+        "link_text": "Launch practice: Reading the Ag–Cu phase diagram"
+      },
+      {
+        "heading": "Exercise 6. Equilibrium amount of an ordered compound (M1T6)",
+        "path": "module1/M1T8_practice_06_compound.html",
+        "link_text": "Launch practice: Equilibrium amount of an ordered compound"
+      },
+      {
+        "heading": "Exercise 7. Polymer–solvent miscibility (M1T6)",
+        "path": "module1/M1T8_practice_07_polymer.html",
+        "link_text": "Launch practice: Polymer–solvent miscibility"
+      },
+      {
+        "heading": "Exercise 8. Capillarity and the free energy of small particles (M1T7)",
+        "path": "module1/M1T8_practice_08_capillary.html",
+        "link_text": "Launch practice: Capillarity and the free energy of small particles"
+      }
+    ],
     "M2T1": [
       {
         "heading": "Computer experiment 1 — Thermally activated jumps",
@@ -173,6 +210,337 @@
             "new": "Open the standalone experiment, then press Play or move the frame slider."
           }
         ]
+      }
+    ],
+    "M2T2": [
+      {
+        "heading": "2. Equilibrium solidification: the lever rule",
+        "path": "module2/M2T2_experiment_1_equilibrium_solidification.html",
+        "link_text": "Launch equilibrium solidification experiment"
+      },
+      {
+        "heading": "3. Why is there a eutectic reaction?",
+        "path": "module2/M2T2_experiment_1b_eutectic_tangents.html",
+        "link_text": "Launch eutectic common-tangent experiment"
+      },
+      {
+        "heading": "7. Computer experiment 2 — Equilibrium versus Scheil",
+        "path": "module2/M2T2_experiment_2_equilibrium_vs_scheil.html",
+        "link_text": "Launch equilibrium versus Scheil experiment"
+      },
+      {
+        "heading": "Computer experiment 3 · Cool simulated atoms at three different rates",
+        "path": "module2/M2T2_experiment_3_molecular_dynamics_cooling.html",
+        "link_text": "Launch MD cooling experiment",
+        "replace_text": [
+          {
+            "old": "Select **Run all three rates**.",
+            "new": "Open the standalone experiment and select a cooling rate."
+          },
+          {
+            "old": "You can also select **1, 5, or 10 runs per rate** to see how much the results vary from one simulation to another.",
+            "new": "Select **1, 5, or 10 runs per rate** to compare precomputed ensemble averages. The seed selector lets you examine individual trajectories."
+          },
+          {
+            "old": "Running several independent realizations (5 or 10) can take appreciably longer than a single run.",
+            "new": "All trajectories are precomputed, so changing the ensemble size does not require running another simulation."
+          }
+        ]
+      },
+      {
+        "heading": "Computer experiment 4 · What happens after rapid cooling?",
+        "path": "module2/M2T2_experiment_4_structural_relaxation.html",
+        "link_text": "Launch structural relaxation experiment",
+        "replace_text": [
+          {
+            "old": "First run **Fast** cooling in the experiment above (seed 1 is sufficient). Then run the short **1,000-step isothermal hold** below.",
+            "new": "First examine the **Fast** cooling trajectory above (seed 1 is sufficient). Open the following experiment and choose the same seed to explore its precomputed **1,000-step isothermal hold**."
+          }
+        ]
+      }
+    ],
+    "M2T3": [
+      {
+        "heading": "5. Interactive experiment — growing a thermal dendrite",
+        "path": "module2/M2T3_experiment_1_thermal_dendrite.html",
+        "link_text": "Launch thermal dendrite phase-field simulation",
+        "replace_text": [
+          {
+            "old": "The first run can take longer while the numerical code compiles.",
+            "new": "Each run computes the phase-field evolution directly in the browser. Watch the progress indicator; once complete, move the frame slider or press Play."
+          }
+        ]
+      }
+    ],
+    "M2T4": [
+      {
+        "heading": "Interactive 1 — Predicting the growth of an oxide layer",
+        "path": "module2/M2T4_experiment_1_silicon_oxidation.html",
+        "link_text": "Launch silicon oxidation experiment"
+      },
+      {
+        "heading": "Interactive 2 — Equilibrium compositions from a common tangent",
+        "path": "module2/M2T4_experiment_2_LFP_common_tangent.html",
+        "link_text": "Launch LiFePO₄ common tangent experiment"
+      },
+      {
+        "heading": "5.5 Interactive 3 — Requested current versus transport limit",
+        "path": "module2/M2T4_experiment_3_LFP_charging.html",
+        "link_text": "Launch current-limited LiFePO₄ charging experiment",
+        "replace_text": [
+          {
+            "old": "The three plots show the concentration profile, interface position and actual current, respectively. The inset magnifies the lithium concentration in FePO$_4$ so the small but important gradient is visible.",
+            "new": "The four panels show the full concentration profile, interface position, a zoomed FePO$_4$ concentration profile, and actual current. The zoomed concentration panel makes the small but important gradient visible."
+          }
+        ]
+      }
+    ],
+    "M2T5": [
+      {
+        "heading": "2.6 Interactive 1 — Growth of a spherical Al$_3$Sc precipitate",
+        "path": "module2/M2T5_experiment_1_AlSc_growth.html",
+        "link_text": "Launch spherical Al₃Sc precipitate growth experiment"
+      },
+      {
+        "heading": "2.7 Interactive 2 — Predict Al$_3$Sc precipitate growth",
+        "path": "module2/M2T5_experiment_2_AlSc_growth_practice.html",
+        "link_text": "Launch Al₃Sc growth calculation practice"
+      },
+      {
+        "heading": "3.4 Interactive 3 — Following a shrinking core",
+        "path": "module2/M2T5_experiment_3_FeO_shrinking_core.html",
+        "link_text": "Launch hydrogen reduction shrinking-core experiment"
+      }
+    ],
+    "M2T6": [
+      {
+        "heading": "1. Precipitation as we approach equilibrium",
+        "path": "module2/M2T6_experiment_1_Monopreci_animation.html",
+        "link_text": "Watch the Monopreci coarsening animation",
+        "replace_text": [
+          {
+            "old": "The animation below, generated using the Monopreci model,",
+            "new": "The linked animation, generated using the Monopreci model,"
+          },
+          {
+            "old": "Run the two cells below to show the embedded animation. It plays once and can be restarted. No separate GIF file is required.",
+            "new": "Open the linked animation in your browser. It plays once and includes play, pause, restart and frame controls."
+          }
+        ]
+      },
+      {
+        "heading": "Interactive — Exploring precipitate coarsening",
+        "path": "module2/M2T6_experiment_2_AlSc_coarsening.html",
+        "link_text": "Launch Al₃Sc precipitate coarsening experiment"
+      },
+      {
+        "heading": "6.2 Coarsening beyond materials: An example from biology",
+        "path": "module2/M2T6_coarsening_biology_video.html",
+        "link_text": "Watch the embryo-development coarsening video",
+        "replace_text": [
+          {
+            "old": "The video below shows this process during embryo development.",
+            "new": "The linked video shows this process during embryo development."
+          },
+          {
+            "old": "The video is streamed from Quanta Magazine and therefore requires an internet connection; if it does not play in your notebook, open the article above.",
+            "new": "The video is streamed from Quanta Magazine and therefore requires an internet connection; if it does not play in your browser, open the article above."
+          }
+        ]
+      }
+    ],
+    "M2T7": [
+      {
+        "heading": "3. Calculation practice",
+        "path": "module2/M2T7_practice_index.html",
+        "link_text": "Open all Module 2 calculation exercises",
+        "replace_text": [
+          {
+            "old": "Run the setup cell below once, and then run the code cell under the exercise you want to attempt.",
+            "new": "Open the Module 2 practice index, or use the launch link under the individual exercise you want to attempt."
+          }
+        ]
+      },
+      {
+        "heading": "1. Arrhenius diffusion and a characteristic time",
+        "path": "module2/M2T7_practice_01_arrhenius.html",
+        "link_text": "Launch practice: Arrhenius diffusion and a characteristic time"
+      },
+      {
+        "heading": "2. Fick’s laws and conservation",
+        "path": "module2/M2T7_practice_02_fick.html",
+        "link_text": "Launch practice: Fick’s laws and conservation"
+      },
+      {
+        "heading": "3. Equilibrium versus Scheil solidification",
+        "path": "module2/M2T7_practice_03_scheil.html",
+        "link_text": "Launch practice: Equilibrium versus Scheil solidification"
+      },
+      {
+        "heading": "4. Heat extraction and capillarity at a dendrite tip",
+        "path": "module2/M2T7_practice_04_dendrite.html",
+        "link_text": "Launch practice: Heat extraction and capillarity at a dendrite tip"
+      },
+      {
+        "heading": "5. Dry oxidation of silicon",
+        "path": "module2/M2T7_practice_05_oxide.html",
+        "link_text": "Launch practice: Dry oxidation of silicon"
+      },
+      {
+        "heading": "6. Current-controlled versus diffusion-controlled LFP delithiation",
+        "path": "module2/M2T7_practice_06_lfp.html",
+        "link_text": "Launch practice: Current-controlled versus diffusion-controlled LFP delithiation"
+      },
+      {
+        "heading": "7. Growth of an isolated Al$_3$Sc precipitate",
+        "path": "module2/M2T7_practice_07_alsc.html",
+        "link_text": "Launch practice: Growth of an isolated Al₃Sc precipitate"
+      },
+      {
+        "heading": "8. Shrinking-core reduction of FeO",
+        "path": "module2/M2T7_practice_08_feo.html",
+        "link_text": "Launch practice: Shrinking-core reduction of FeO"
+      },
+      {
+        "heading": "9. Gibbs–Thomson effect and the critical radius",
+        "path": "module2/M2T7_practice_09_critical.html",
+        "link_text": "Launch practice: Gibbs–Thomson effect and the critical radius"
+      },
+      {
+        "heading": "10. The LSW cubic coarsening law",
+        "path": "module2/M2T7_practice_10_lsw.html",
+        "link_text": "Launch practice: The LSW cubic coarsening law"
+      },
+      {
+        "heading": "11. Normal grain growth",
+        "path": "module2/M2T7_practice_11_grain.html",
+        "link_text": "Launch practice: Normal grain growth"
+      }
+    ],
+    "M3T1": [
+      {
+        "heading": "Interactive 1 — Driving force and energy barrier",
+        "path": "module3/M3T1_experiment_1_driving_force_barrier.html",
+        "link_text": "Launch driving force and energy barrier experiment"
+      },
+      {
+        "heading": "Interactive 2 — From bulk thermodynamics to the nucleation barrier",
+        "path": "module3/M3T1_experiment_2_Monte_Carlo_nucleation.html",
+        "link_text": "Launch Monte Carlo nucleation experiment"
+      }
+    ],
+    "M3T2": [
+      {
+        "heading": "Interactive 1 — Predicting the nucleation rate of Al$_3$Sc precipitates",
+        "path": "module3/M3T2_experiment_1_AlSc_nucleation_rate.html",
+        "link_text": "Launch Al₃Sc nucleation rate experiment"
+      }
+    ],
+    "M3T3": [
+      {
+        "heading": "Interactive 1 — Watching nuclei grow and impinge",
+        "path": "module3/M3T3_experiment_1_JMAK_impingement.html",
+        "link_text": "Launch nucleation, growth and impingement experiment"
+      },
+      {
+        "heading": "Interactive 2 — Constructing a TTT diagram for polymer crystallization",
+        "path": "module3/M3T3_experiment_2_PET_TTT.html",
+        "link_text": "Launch PET crystallization TTT experiment"
+      },
+      {
+        "heading": "Interactive 3 — An early-precipitation TTT diagram for Al$_3$Sc",
+        "path": "module3/M3T3_experiment_3_AlSc_early_TTT.html",
+        "link_text": "Launch Al₃Sc early-precipitation TTT experiment"
+      }
+    ],
+    "M3T4": [
+      {
+        "heading": "Interactive 1 — From FCC to BCC by coordinated atomic motion",
+        "path": "module3/M3T4_experiment_1_Bain_deformation.html",
+        "link_text": "Launch Bain deformation experiment"
+      },
+      {
+        "heading": "Interactive 2 — A model for athermal martensite formation",
+        "path": "module3/M3T4_experiment_2_athermal_martensite.html",
+        "link_text": "Launch athermal martensite formation experiment"
+      },
+      {
+        "heading": "Interactive 3 — A shape memory cycle",
+        "path": "module3/M3T4_experiment_3_shape_memory_cycle.html",
+        "link_text": "Launch shape memory cycle experiment"
+      },
+      {
+        "heading": "Interactive 4 — Superelastic deformation of a shape memory alloy",
+        "path": "module3/M3T4_experiment_4_superelasticity.html",
+        "link_text": "Launch superelastic deformation experiment"
+      }
+    ],
+    "M3T5": [
+      {
+        "heading": "3. Calculation practice",
+        "path": "module3/M3T5_practice_index.html",
+        "link_text": "Open all Module 3 calculation exercises",
+        "replace_text": [
+          {
+            "old": "Run the setup cell once, and then run the code cell for the calculation you want to attempt.",
+            "new": "Open the Module 3 practice index, or use the launch link under the individual exercise you want to attempt."
+          }
+        ]
+      },
+      {
+        "heading": "1. Homogeneous nucleation during solidification",
+        "path": "module3/M3T5_practice_01_cnt.html",
+        "link_text": "Launch practice: Homogeneous nucleation during solidification"
+      },
+      {
+        "heading": "2. Heterogeneous nucleation and Boltzmann-weight enhancement",
+        "path": "module3/M3T5_practice_02_het.html",
+        "link_text": "Launch practice: Heterogeneous nucleation and Boltzmann-weight enhancement"
+      },
+      {
+        "heading": "3. The classical nucleation rate of Al$_3$Sc",
+        "path": "module3/M3T5_practice_03_alsc_cnt.html",
+        "link_text": "Launch practice: The classical nucleation rate of Al₃Sc"
+      },
+      {
+        "heading": "4. Statistical waiting for a first nucleus",
+        "path": "module3/M3T5_practice_04_waiting.html",
+        "link_text": "Launch practice: Statistical waiting for a first nucleus"
+      },
+      {
+        "heading": "5. Continuous nucleation versus site saturation",
+        "path": "module3/M3T5_practice_05_jmak.html",
+        "link_text": "Launch practice: Continuous nucleation versus site saturation"
+      },
+      {
+        "heading": "6. Avrami analysis of polymer crystallization by DSC",
+        "path": "module3/M3T5_practice_06_avrami.html",
+        "link_text": "Launch practice: Avrami analysis of polymer crystallization by DSC"
+      },
+      {
+        "heading": "7. Integration over a two-stage thermal history",
+        "path": "module3/M3T5_practice_07_two_stage.html",
+        "link_text": "Launch practice: Integration over a two-stage thermal history"
+      },
+      {
+        "heading": "8. The onset of Al$_3$Sc precipitation",
+        "path": "module3/M3T5_practice_08_early_alsc.html",
+        "link_text": "Launch practice: The onset of Al₃Sc precipitation"
+      },
+      {
+        "heading": "9. The shape change in the Bain construction",
+        "path": "module3/M3T5_practice_09_bain.html",
+        "link_text": "Launch practice: The shape change in the Bain construction"
+      },
+      {
+        "heading": "10. Mechanical driving force for transformation in NiTi",
+        "path": "module3/M3T5_practice_10_stress.html",
+        "link_text": "Launch practice: Mechanical driving force for transformation in NiTi"
+      },
+      {
+        "heading": "11. Transformation toughening and the Griffith criterion",
+        "path": "module3/M3T5_practice_11_zirconia.html",
+        "link_text": "Launch practice: Transformation toughening and the Griffith criterion"
       }
     ]
   }
