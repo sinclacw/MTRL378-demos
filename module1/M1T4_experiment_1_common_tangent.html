@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1T4 — Explore the two-phase construction | MTRL 378</title><style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1080px;margin:0 auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.slider-wrap{flex:1 1 220px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state strong{font-size:15px}.plots{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.3fr);align-items:center;gap:15px}.plot{display:block;width:100%;height:auto;overflow:visible}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:15px}.plot .grid{stroke:#dce4e9;stroke-width:1}.plot .axis{stroke:#81939e;stroke-width:1.15}.plot .curve{stroke-width:2.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.plot .annotation{font-size:14px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.plot .guide{stroke:#84949e;stroke-width:1.2;stroke-dasharray:5 5}.legend{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin:0 0 5px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.plots{grid-template-columns:1fr;gap:0}.plots #materialPlot{max-width:360px;margin:0 auto}.legend{font-size:12px}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.78fr);gap:10px;align-items:center}
+.control{flex:1 1 220px;min-width:0}.control select{width:100%;font:inherit;padding:6px;border-radius:5px;border:1px solid #a9bcc8;background:white}
+.control input[type=checkbox]{accent-color:#377ab5}.control label{font-size:14px}
+.bar{display:flex;height:29px;border:1px solid #35434a;border-radius:4px;overflow:hidden;margin:8px 0}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-size:13px;white-space:nowrap;overflow:hidden}
+figure{margin:0;text-align:center}figure img{display:block;width:100%;max-height:340px;object-fit:contain}figcaption{font-size:13px;color:#536673;margin:7px 0;text-align:center}
+#crystalPlot{touch-action:none;cursor:grab}#crystalPlot:active{cursor:grabbing}
+@media(max-width:720px){.two,.three{grid-template-columns:1fr}.two svg,.three svg{max-width:680px;margin:auto}.three figure{max-width:380px;margin:auto}}
+</style></head>
+<body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 1, Topic 4</div><h1>Explore the two-phase construction</h1><p>Adjust the trial compositions and overall composition. Show equilibrium moves the endpoints to the calculated common tangent.</p>
+<section class="experiment"><div class="toolbar"><div class="control slider-wrap"><div class="slider-line"><label for="overall">Overall composition x₀</label><output id="overallvalue" for="overall">0.36 </output></div><input type="range" id="overall" min="0.06416912401325958" max="0.9358308759867404" step="any" value="0.36"><div class="endpoints"><span>0.06416912401325958 </span><span>0.9358308759867404 </span></div></div><div class="control slider-wrap"><div class="slider-line"><label for="alpha">Trial xα</label><output id="alphavalue" for="alpha">0.11 </output></div><input type="range" id="alpha" min="0.02" max="0.35" step="any" value="0.11"><div class="endpoints"><span>0.02 </span><span>0.35 </span></div></div><div class="control slider-wrap"><div class="slider-line"><label for="beta">Trial xβ</label><output id="betavalue" for="beta">0.89 </output></div><input type="range" id="beta" min="0.37" max="0.98" step="any" value="0.89"><div class="endpoints"><span>0.37 </span><span>0.98 </span></div></div><button type="button" id="find">Show equilibrium</button><button type="button" id="reset">Reset trial state</button></div><div class="state" aria-live="polite"><span id="status"></span><span id="energy"></span><span id="fractions"></span></div><div class="legend"><span><i class="swatch" style="background:#377ab5"></i>Homogeneous free energy</span><span><i class="swatch" style="background:#d58930"></i>Trial chord and endpoints</span><span><i class="swatch" style="background:#32815c"></i>Two-region mixture</span></div><svg class="plot" id="chart" viewBox="0 0 760 475" role="img" aria-label="Interactive plot"></svg><div class="bar"><div id="faBar" style="background:#377ab5"></div><div id="fbBar" style="background:#d58930"></div></div><div id="balance" style="text-align:center"></div></section><p class="note">Same tilted symmetric regular solution as the notebook (450 K, Ω = 12 kJ/mol, linear tilt 1.8 kJ/mol). The animation interpolates to the thermodynamic equilibrium; it is not a kinetic simulation.</p><noscript>Enable JavaScript to use this demonstration.</noscript></main>
+<script type="application/json" id="demoData">{"R":0.008314,"OMEGA":12.0,"T":450.0,"M_TILT":1.8,"eq1":0.05416912401325959,"eq2":0.9458308759867404}</script><script>(function(){"use strict";
+const D=JSON.parse(document.getElementById("demoData").textContent),E=id=>document.getElementById(id);
+const BLUE="#377ab5",ORANGE="#d58930",GREEN="#32815c",RED="#c34f47",PURPLE="#834a94",GRAY="#59636b",BLACK="#27343c";
+const fmt=(v,n=3)=>Number(v).toFixed(n).replace("-","−");
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ent=x=>x<=0||x>=1?0:x*Math.log(x)+(1-x)*Math.log1p(-x);
+const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const range=(a,b,s)=>Array.from({length:Math.round((b-a)/s)+1},(_,i)=>a+i*s);
+const dataRange=(xs,pad=.09)=>{const a=xs.filter(Number.isFinite),lo=Math.min(...a),hi=Math.max(...a),p=Math.max((hi-lo)*pad,1e-8);return [lo-p,hi+p]};
+function ticks(lo,hi,n=5){let raw=(hi-lo)/n,pow=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*pow>=raw)*pow,o=[];for(let x=Math.ceil(lo/s)*s;x<=hi+1e-9*s;x+=s)o.push(+x.toPrecision(9));return o}
+function line(x1,y1,x2,y2,col="#dce4e9",w=1,dash=""){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function txt(x,y,s,cls="tick",anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
+function circle(cx,cy,r,fill,stroke=BLACK,sw=1.3){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function rect(x,y,w,h,col,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" '+extra+'/>'}
+function plot(id, opt){
+ const {xlim,ylim,xlabel,ylabel,title="",xticks=null,yticks=null}=opt;
+ const svg=E(id), vb=svg.getAttribute("viewBox").split(/\s+/).map(Number),w=vb[2],h=vb[3],l=77,r=w-24,t=title?37:23,b=h-62;
+ const X=x=>l+(r-l)*(x-xlim[0])/(xlim[1]-xlim[0]),Y=y=>b-(b-t)*(y-ylim[0])/(ylim[1]-ylim[0]);
+ let out=rect(l,t,r-l,b-t,"white");
+ if(title)out+=txt((l+r)/2,19,title,"title");
+ function add(s){out+=s;}
+ function grid(){
+ for(let x of xticks||ticks(...xlim)){out+=line(X(x),t,X(x),b)+txt(X(x),b+21,Number(x.toPrecision(5)).toString().replace("-","−"))}
+ for(let y of yticks||ticks(...ylim)){out+=line(l,Y(y),r,Y(y))+txt(l-9,Y(y)+4,Number(y.toPrecision(4)).toString().replace("-","−"),"tick","end")}
+ out+=line(l,t,l,b,"#81939e",1.1)+line(l,b,r,b,"#81939e",1.1);
+ out+=txt((l+r)/2,h-12,xlabel,"axis-label");
+ out+='<text transform="translate(20 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(ylabel)+'</text>';
+ }
+ function curve(points,col=BLUE,ww=2.5,dash=""){
+   let d="",start=true;for(let p of points){if(!p||!Number.isFinite(p[0])||!Number.isFinite(p[1])){start=true;continue;}d+=(start?"M":" L")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2);start=false}
+   out+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+ww+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+ }
+ function dot(x,y,col=BLUE,rad=5,stroke=BLACK){out+=circle(X(x),Y(y),rad,col,stroke)}
+ function label(x,y,s,col=BLACK,anchor="middle"){out+=txt(X(x),Y(y),s,"annotation",anchor,'style="fill:'+col+'"')}
+ function square(x,y,col,r=5){out+=rect(X(x)-r,Y(y)-r,2*r,2*r,col,'stroke="#27343c"')}
+ function vline(x,col=GRAY,dash="5 4"){out+=line(X(x),t,X(x),b,col,1.2,dash)}
+ function hline(y,col=GRAY,dash="5 4"){out+=line(l,Y(y),r,Y(y),col,1.2,dash)}
+ function shade(a,bx,col,alpha=.15){out+=rect(X(a),t,X(bx)-X(a),b-t,col,'opacity="'+alpha+'"')}
+ function finish(){svg.innerHTML=out}
+ return {X,Y,add,grid,curve,dot,label,square,vline,hline,shade,finish,l,r,t,b};
+}
+function bind(ids,fn){for(let id of ids){E(id).addEventListener(E(id).tagName==="SELECT"||E(id).type==="checkbox"?"change":"input",fn)}}
+function value(id,digits=0,suffix=""){let v=Number(E(id).value);E(id+"value").textContent=fmt(v,digits)+suffix;E(id).setAttribute("aria-valuetext",fmt(v,digits)+suffix);return v}
+function bisect(f,a,b,n=65){let fa=f(a),fb=f(b);if(Math.abs(fa)<1e-10)return a;if(Math.abs(fb)<1e-10)return b;if(fa*fb>0)return NaN;for(let i=0;i<n;i++){let m=(a+b)/2,fm=f(m);if(fm===0)return m;if(fa*fm<=0){b=m;fb=fm}else{a=m;fa=fm}}return (a+b)/2}
+
+const G=x=>D.OMEGA*x*(1-x)+D.R*D.T*ent(x)+D.M_TILT*x;
+const XX=lin(0,1,600),GG=XX.map(x=>[x,G(x)]),YL=dataRange(GG.map(p=>p[1]),.08);
+
+let x0=.36,xa=.11,xb=.89,animating=false,serial=0;
+function updateControls(){
+ E("overall").value=x0;E("alpha").max=x0-.01;E("beta").min=x0+.01;E("alpha").value=xa;E("beta").value=xb;
+ for(const [id,v] of [["overall",x0],["alpha",xa],["beta",xb]]){E(id+"value").textContent=fmt(v,3);E(id).setAttribute("aria-valuetext",fmt(v,3))}
+}
+function render(status="trial"){
+ const fa=(xb-x0)/(xb-xa),fb=1-fa,ga=G(xa),gb=G(xb),gh=G(x0),gt=fa*ga+fb*gb,delta=gt-gh;
+ const iseq=Math.abs(xa-D.eq1)<1e-8&&Math.abs(xb-D.eq2)<1e-8;if(iseq&&status==="trial")status="equilibrium";
+ E("status").textContent=status==="equilibrium"?"Equilibrium common tangent":status==="searching"?"Interpolating to calculated equilibrium":"Trial two-region state";
+ E("energy").textContent="Gtwo − Ghom = "+fmt(delta,3)+" kJ/mol";
+ E("fractions").textContent="fα = "+fmt(fa,3)+"; fβ = "+fmt(fb,3);
+ E("balance").textContent="Solute balance: fαxα + fβxβ = "+fmt(fa*xa+fb*xb,3)+" = x₀";
+ E("faBar").style.width=(fa*100)+"%";E("fbBar").style.width=(fb*100)+"%";E("faBar").textContent=fa>.17?"α "+fmt(fa,2):"";E("fbBar").textContent=fb>.17?"β "+fmt(fb,2):"";
+ const p=plot("chart",{xlim:[-.025,1.025],ylim:YL,xlabel:"Mole fraction of B, xB",ylabel:"Gibbs free energy (kJ mol⁻¹)"});
+ p.grid();p.curve(GG,BLUE);p.curve([[xa,ga],[xb,gb]],ORANGE,2.3,"6 4");p.dot(xa,ga,ORANGE);p.dot(xb,gb,ORANGE);
+ if(iseq){const m=(gb-ga)/(xb-xa);p.curve([[.02,ga+m*(.02-xa)],[.98,ga+m*(.98-xa)]],GRAY,1.5,"2 3")}
+ p.dot(x0,gh,BLUE,6);p.square(x0,gt,GREEN,6);p.add(line(p.X(x0),p.Y(gh),p.X(x0),p.Y(gt),BLACK,1.5));
+ p.add(txt(p.X(xa)+7,p.Y(ga)-10,"xα = "+fmt(xa,3),"annotation","start"));
+ p.add(txt(p.X(xb)-7,p.Y(gb)+17,"xβ = "+fmt(xb,3),"annotation","end"));
+ if(Math.abs(p.Y(gh)-p.Y(gt))>18)p.add(txt(p.X(x0)+(x0>.85?-12:12),(p.Y(gh)+p.Y(gt))/2,"ΔG","annotation",x0>.85?"end":"start"));
+ p.finish();updateControls();
+}
+function adjust(id){
+ if(animating)return;
+ if(id==="overall"){x0=Number(E("overall").value);xa=clip(xa,.02,x0-.01);xb=clip(xb,x0+.01,.98)}
+ if(id==="alpha")xa=clip(Number(E("alpha").value),.02,x0-.01);
+ if(id==="beta")xb=clip(Number(E("beta").value),x0+.01,.98);
+ render();
+}
+for(let id of ["overall","alpha","beta"])E(id).addEventListener("input",()=>adjust(id));
+function enabled(v){for(let id of ["overall","alpha","beta","find"])E(id).disabled=!v}
+E("find").addEventListener("click",()=>{if(animating)return;animating=true;enabled(false);const a=xa,b=xb,n=++serial;let k=0;function frame(){if(n!==serial)return;let z=k++/24,u=3*z*z-2*z*z*z;xa=a+(D.eq1-a)*u;xb=b+(D.eq2-b)*u;render(z>=1?"equilibrium":"searching");if(z<1)setTimeout(frame,28);else{animating=false;enabled(true)}}frame()});
+E("reset").addEventListener("click",()=>{serial++;animating=false;enabled(true);x0=.36;xa=.11;xb=.89;render()});render();
+})();</script></body></html>

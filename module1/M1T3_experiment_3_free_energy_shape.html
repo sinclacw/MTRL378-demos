@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The changing shape of the free-energy curve | MTRL 378</title><style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1080px;margin:0 auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.slider-wrap{flex:1 1 220px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state strong{font-size:15px}.plots{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.3fr);align-items:center;gap:15px}.plot{display:block;width:100%;height:auto;overflow:visible}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:15px}.plot .grid{stroke:#dce4e9;stroke-width:1}.plot .axis{stroke:#81939e;stroke-width:1.15}.plot .curve{stroke-width:2.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.plot .annotation{font-size:14px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.plot .guide{stroke:#84949e;stroke-width:1.2;stroke-dasharray:5 5}.legend{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin:0 0 5px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.plots{grid-template-columns:1fr;gap:0}.plots #materialPlot{max-width:360px;margin:0 auto}.legend{font-size:12px}}
+</style></head>
+<body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 1, Topic 3</div>
+<h1>The changing shape of the free-energy curve</h1><p>Lower the temperature and observe what happens to the shape near equiatomic composition. Use the button to select the critical temperature rounded to the nearest kelvin.</p>
+<section class="experiment" aria-label="The changing shape of the free-energy curve"><div class="toolbar">
+<div class="slider-wrap"><div class="slider-line"><label for="xslider">Temperature, T</label><output for="xslider" id="xreadout">1000 K</output></div>
+<input id="xslider" type="range" min="250" max="1400" value="1000" step="1" aria-valuetext="1000 K">
+<div class="endpoints"><span>250 K</span><span>1400 K</span></div></div><button id="criticalButton" type="button">Go to T<sub>c</sub> ≈ 722 K</button>
+</div><div class="state" aria-live="polite"><strong id="status"></strong><span id="critical"></span></div>
+<svg id="shapePlot" class="plot" viewBox="0 0 760 465" role="img" aria-label="Regular solution free energy of mixing and central composition line"></svg></section>
+<section class="questions"><h2>As you explore, consider:</h2><ul><li>What does the free-energy curve look like at high temperatures?</li><li>What changes near x<sub>B</sub> = 0.5 as the temperature decreases?</li><li>How does the curve change near the critical temperature?</li></ul></section>
+<p class="note">The plotted quantity is the free energy of mixing, not the total molar Gibbs free energy. Ω = 12 kJ/mol. The model gives T<sub>c</sub> = Ω/(2R) = 721.67 K; the button selects 722 K as in the original notebook. The vertical scale adapts to show the curve shape.</p><noscript><p>JavaScript must be enabled to use this experiment.</p></noscript></main>
+<script id="demoData" type="application/json">{"R":0.008314,"Om":12.0,"Tc":721.674284339668,"species":[1,1,0,1,0,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,0,0,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,1,0,0,0,1,0,0,0,0,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,1,1,0,1,0,1,1,1,0,1,1,0,1,1,1,1]}</script>
+<script>(function(){"use strict";
+const D=JSON.parse(document.getElementById("demoData").textContent);
+const el=id=>document.getElementById(id);
+const slider=el("xslider"), BLUE="#377ab5", RED="#c34f47", GREEN="#32815c", GRAY="#59636b", ORANGE="#d58930";
+const fmt=v=>Math.abs(v)<0.0000001?"0.00":v.toFixed(2).replace("-","−");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function line(x1,y1,x2,y2,cls,attr=""){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+cls+'" '+attr+'/>'}
+function text(x,y,s,cls="tick",anchor="middle",attr=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+attr+'>'+esc(s)+'</text>'}
+function circle(cx,cy,r,fill,stroke="#23333c",sw=1.3){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function chart(ymin,ymax,ticks,ylabel,w=720,h=460){
+  const l=80,r=w-32,t=25,b=h-63;
+  const X=x=>l+(r-l)*(x+.025)/1.05,Y=y=>b-(b-t)*(y-ymin)/(ymax-ymin);
+  let out='<rect x="'+l+'" y="'+t+'" width="'+(r-l)+'" height="'+(b-t)+'" fill="white"/>';
+  for(let i=0;i<=5;i++){let x=i/5;out+=line(X(x),t,X(x),b,"grid")+text(X(x),b+22,x.toFixed(1));}
+  for(let y of ticks){out+=line(l,Y(y),r,Y(y),"grid")+text(l-10,Y(y)+4,Number(y.toFixed(2)).toString().replace("-","−"),"tick","end");}
+  out+=line(l,t,l,b,"axis")+line(l,b,r,b,"axis");
+  out+='<text x="'+(l+r)/2+'" y="'+(h-12)+'" class="axis-label" text-anchor="middle">Mole fraction of B, x<tspan baseline-shift="sub" font-size="11">B</tspan></text>';
+  out+='<text transform="translate(20 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(ylabel)+'</text>';
+  function curve(values,color,style="",width=2.7){const d=values.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2)).join(" ");return '<path d="'+d+'" class="curve" stroke="'+color+'" stroke-width="'+width+'" '+style+'/>'}
+  return {X,Y,out,curve,l,r,t,b};
+}
+function drawSlider(i,x){
+  slider.value=i;
+  el("xreadout").textContent=x.toFixed(2);
+  slider.setAttribute("aria-valuetext", "B mole fraction "+x.toFixed(2));
+}
+function ticksFor(ymin,ymax,step){const t=[];for(let y=Math.ceil(ymin/step)*step;y<=ymax+1e-8;y+=step)t.push(y);return t;}
+
+// Regular-solution identities from the reviewed M1T3 notebook. Endpoint
+// limits are evaluated exactly (x log x -> 0).
+const R=D.R, Om=D.Om, GRID=Array.from({length:901},(_,i)=>i/900);
+function entropyTerm(x){return x<=0||x>=1?0:(1-x)*Math.log(1-x)+x*Math.log(x);}
+function H(x,omega){return omega*x*(1-x);}
+function G(x,omega,T){return H(x,omega)+R*T*entropyTerm(x);}
+function selectValue(){return Number(slider.value);}
+function showValue(v,units){slider.value=v;el("xreadout").textContent=String(v)+" "+units;slider.setAttribute("aria-valuetext",String(v)+" "+units);}
+function baseline(c){return line(c.l,c.Y(0),c.r,c.Y(0),"","stroke='#7c8a92' stroke-width='1.4'");}
+function rangeTicks(lo,hi){
+ const span=hi-lo,raw=span/6,pow=Math.pow(10,Math.floor(Math.log10(raw))),step=([1,2,2.5,5,10].find(a=>a*pow>=raw))*pow;
+ return ticksFor(lo,hi,step);
+}
+
+function render(){
+ const T=selectValue();showValue(T,"K");
+ const vals=GRID.map(x=>[x,G(x,Om,T)]);
+ const minG=Math.min(...vals.map(v=>v[1])),maxG=Math.max(...vals.map(v=>v[1]));
+ const span=Math.max(.01,maxG-minG),pad=Math.max(.08,.10*span),ymin=minG-pad,ymax=maxG+pad;
+ const c=chart(ymin,ymax,rangeTicks(ymin,ymax),"ΔGmix (kJ mol⁻¹)",760,465);
+ el("shapePlot").innerHTML=c.out+baseline(c)+line(c.X(.5),c.t,c.X(.5),c.b,"guide")+c.curve(vals,BLUE);
+ el("status").textContent="Ω = "+Om+" kJ/mol";
+ el("critical").textContent="Critical temperature Tc ≈ "+D.Tc.toFixed(2)+" K";
+}
+slider.addEventListener("input",render);
+el("criticalButton").addEventListener("click",()=>{slider.value=Math.round(D.Tc);render();});
+render();
+})();</script>
+</body></html>

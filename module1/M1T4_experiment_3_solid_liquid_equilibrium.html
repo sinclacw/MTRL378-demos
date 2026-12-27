@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1T4 — Solid–liquid coexistence | MTRL 378</title><style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1080px;margin:0 auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.slider-wrap{flex:1 1 220px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state strong{font-size:15px}.plots{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.3fr);align-items:center;gap:15px}.plot{display:block;width:100%;height:auto;overflow:visible}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:15px}.plot .grid{stroke:#dce4e9;stroke-width:1}.plot .axis{stroke:#81939e;stroke-width:1.15}.plot .curve{stroke-width:2.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.plot .annotation{font-size:14px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.plot .guide{stroke:#84949e;stroke-width:1.2;stroke-dasharray:5 5}.legend{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin:0 0 5px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.plots{grid-template-columns:1fr;gap:0}.plots #materialPlot{max-width:360px;margin:0 auto}.legend{font-size:12px}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.78fr);gap:10px;align-items:center}
+.control{flex:1 1 220px;min-width:0}.control select{width:100%;font:inherit;padding:6px;border-radius:5px;border:1px solid #a9bcc8;background:white}
+.control input[type=checkbox]{accent-color:#377ab5}.control label{font-size:14px}
+.bar{display:flex;height:29px;border:1px solid #35434a;border-radius:4px;overflow:hidden;margin:8px 0}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-size:13px;white-space:nowrap;overflow:hidden}
+figure{margin:0;text-align:center}figure img{display:block;width:100%;max-height:340px;object-fit:contain}figcaption{font-size:13px;color:#536673;margin:7px 0;text-align:center}
+#crystalPlot{touch-action:none;cursor:grab}#crystalPlot:active{cursor:grabbing}
+@media(max-width:720px){.two,.three{grid-template-columns:1fr}.two svg,.three svg{max-width:680px;margin:auto}.three figure{max-width:380px;margin:auto}}
+</style></head>
+<body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 1, Topic 4</div><h1>Solid–liquid coexistence</h1><p>Change temperature to see how the solid and liquid free-energy curves share a common tangent.</p>
+<section class="experiment"><div class="toolbar"><div class="control slider-wrap"><div class="slider-line"><label for="temperature">Temperature</label><output id="temperaturevalue" for="temperature">850 K</output></div><input type="range" id="temperature" min="650" max="1050" step="10" value="850"><div class="endpoints"><span>650 K</span><span>1050 K</span></div></div></div><div class="state" aria-live="polite"><span id="status"></span></div><div class="legend"><span><i class="swatch" style="background:#377ab5"></i>Solid α</span><span><i class="swatch" style="background:#d58930"></i>Liquid</span><span><i class="swatch" style="background:#59636b"></i>Common tangent</span></div><svg class="plot" id="chart" viewBox="0 0 760 470" role="img" aria-label="Interactive plot"></svg></section><p class="note">Schematic parabolic free energies from the original notebook. Tangency is solved using the original model at every selectable temperature; it is not an assessed material system.</p><noscript>Enable JavaScript to use this demonstration.</noscript></main>
+<script type="application/json" id="demoData">{"states":[[650,0.3259806114289854,0.9183728560005796,2.1837285600057954],[660,0.3187282653189495,0.9082195714465293,2.0821957144652927],[670,0.31144005283933396,0.8980160739750676,1.9801607397506753],[680,0.3041154365377871,0.8877616111529021,1.8776161115290197],[690,0.29675386540359716,0.8774554115650361,1.7745541156503604],[700,0.2893547743839511,0.8670966841375316,1.6709668413753151],[710,0.2819175838777751,0.8566846174288851,1.5668461742888515],[720,0.27444169920587225,0.8462183788882212,1.4621837888822116],[730,0.2669265100559874,0.8356971140783824,1.3569711407838234],[740,0.259371389901333,0.8251199458618662,1.2511994586186619],[750,0.2517756953910091,0.8144859735474128,1.144859735474127],[760,0.24413876571063733,0.8037942719948923,1.0379427199489226],[770,0.23645992191141255,0.7930438906759776,0.9304389067597755],[780,0.22873846620564206,0.7822338526878989,0.8223385268789889],[790,0.22097368122670552,0.7713631537173877,0.7136315371738771],[800,0.21316482925121266,0.7604307609516978,0.6043076095169773],[810,0.20531115138097306,0.7494356119333623,0.49435611933362256],[820,0.19741186668220903,0.7383766133550926,0.3837661335509263],[830,0.18946617127925006,0.7272526397909501,0.2725263979095006],[840,0.1814732373997297,0.7160625323596217,0.1606253235962159],[850,0.1734322123680767,0.7048050973153075,0.04805097315307391],[860,0.1653422175438349,0.6934791045613689,-0.06520895438631151],[870,0.15720234720107096,0.6820832860814994,-0.17916713918500646],[880,0.14901166734482424,0.670616334282754,-0.29383665717246055],[890,0.14076921446022062,0.6590769002443089,-0.4092309975569118],[900,0.13247399418950817,0.6474635918653114,-0.5253640813468856],[910,0.12412497993187291,0.6357749719046222,-0.6422502809537792],[920,0.11572111136045225,0.6240095559046333,-0.7599044409536685],[930,0.10726129285048248,0.6121658099906755,-0.8783419000932454],[940,0.09874439181198336,0.6002421485367767,-0.9975785146322331],[950,0.09016923691979661,0.5882369316877153,-1.1176306831228475],[960,0.08153461623314745,0.5761484627264064,-1.238515372735936],[970,0.07283927519618205,0.563974985274655,-1.360250147253451],[980,0.0640819145101425,0.5517146803141995,-1.4828531968580054],[990,0.055261187866959105,0.5393656630137428,-1.6063433698625726],[1000,0.04637569953306925,0.526925979346297,-1.7307402065370308],[1010,0.03742400177118205,0.5143936024796549,-1.8560639752034511],[1020,0.02840459208650556,0.5017664289211078,-1.9823357107889223],[1030,0.019315910282588222,0.4890422743956236,-2.1095772560437647],[1040,0.010156335310538583,0.47621886943475406,-2.23781130565246],[1050,0.0009241818933083956,0.4632938546506318,-2.3670614534936827]]}</script><script>(function(){"use strict";
+const D=JSON.parse(document.getElementById("demoData").textContent),E=id=>document.getElementById(id);
+const BLUE="#377ab5",ORANGE="#d58930",GREEN="#32815c",RED="#c34f47",PURPLE="#834a94",GRAY="#59636b",BLACK="#27343c";
+const fmt=(v,n=3)=>Number(v).toFixed(n).replace("-","−");
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ent=x=>x<=0||x>=1?0:x*Math.log(x)+(1-x)*Math.log1p(-x);
+const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const range=(a,b,s)=>Array.from({length:Math.round((b-a)/s)+1},(_,i)=>a+i*s);
+const dataRange=(xs,pad=.09)=>{const a=xs.filter(Number.isFinite),lo=Math.min(...a),hi=Math.max(...a),p=Math.max((hi-lo)*pad,1e-8);return [lo-p,hi+p]};
+function ticks(lo,hi,n=5){let raw=(hi-lo)/n,pow=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*pow>=raw)*pow,o=[];for(let x=Math.ceil(lo/s)*s;x<=hi+1e-9*s;x+=s)o.push(+x.toPrecision(9));return o}
+function line(x1,y1,x2,y2,col="#dce4e9",w=1,dash=""){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function txt(x,y,s,cls="tick",anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
+function circle(cx,cy,r,fill,stroke=BLACK,sw=1.3){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function rect(x,y,w,h,col,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" '+extra+'/>'}
+function plot(id, opt){
+ const {xlim,ylim,xlabel,ylabel,title="",xticks=null,yticks=null}=opt;
+ const svg=E(id), vb=svg.getAttribute("viewBox").split(/\s+/).map(Number),w=vb[2],h=vb[3],l=77,r=w-24,t=title?37:23,b=h-62;
+ const X=x=>l+(r-l)*(x-xlim[0])/(xlim[1]-xlim[0]),Y=y=>b-(b-t)*(y-ylim[0])/(ylim[1]-ylim[0]);
+ let out=rect(l,t,r-l,b-t,"white");
+ if(title)out+=txt((l+r)/2,19,title,"title");
+ function add(s){out+=s;}
+ function grid(){
+ for(let x of xticks||ticks(...xlim)){out+=line(X(x),t,X(x),b)+txt(X(x),b+21,Number(x.toPrecision(5)).toString().replace("-","−"))}
+ for(let y of yticks||ticks(...ylim)){out+=line(l,Y(y),r,Y(y))+txt(l-9,Y(y)+4,Number(y.toPrecision(4)).toString().replace("-","−"),"tick","end")}
+ out+=line(l,t,l,b,"#81939e",1.1)+line(l,b,r,b,"#81939e",1.1);
+ out+=txt((l+r)/2,h-12,xlabel,"axis-label");
+ out+='<text transform="translate(20 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(ylabel)+'</text>';
+ }
+ function curve(points,col=BLUE,ww=2.5,dash=""){
+   let d="",start=true;for(let p of points){if(!p||!Number.isFinite(p[0])||!Number.isFinite(p[1])){start=true;continue;}d+=(start?"M":" L")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2);start=false}
+   out+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+ww+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+ }
+ function dot(x,y,col=BLUE,rad=5,stroke=BLACK){out+=circle(X(x),Y(y),rad,col,stroke)}
+ function label(x,y,s,col=BLACK,anchor="middle"){out+=txt(X(x),Y(y),s,"annotation",anchor,'style="fill:'+col+'"')}
+ function square(x,y,col,r=5){out+=rect(X(x)-r,Y(y)-r,2*r,2*r,col,'stroke="#27343c"')}
+ function vline(x,col=GRAY,dash="5 4"){out+=line(X(x),t,X(x),b,col,1.2,dash)}
+ function hline(y,col=GRAY,dash="5 4"){out+=line(l,Y(y),r,Y(y),col,1.2,dash)}
+ function shade(a,bx,col,alpha=.15){out+=rect(X(a),t,X(bx)-X(a),b-t,col,'opacity="'+alpha+'"')}
+ function finish(){svg.innerHTML=out}
+ return {X,Y,add,grid,curve,dot,label,square,vline,hline,shade,finish,l,r,t,b};
+}
+function bind(ids,fn){for(let id of ids){E(id).addEventListener(E(id).tagName==="SELECT"||E(id).type==="checkbox"?"change":"input",fn)}}
+function value(id,digits=0,suffix=""){let v=Number(E(id).value);E(id+"value").textContent=fmt(v,digits)+suffix;E(id).setAttribute("aria-valuetext",fmt(v,digits)+suffix);return v}
+function bisect(f,a,b,n=65){let fa=f(a),fb=f(b);if(Math.abs(fa)<1e-10)return a;if(Math.abs(fb)<1e-10)return b;if(fa*fb>0)return NaN;for(let i=0;i<n;i++){let m=(a+b)/2,fm=f(m);if(fm===0)return m;if(fa*fm<=0){b=m;fb=fm}else{a=m;fa=fm}}return (a+b)/2}
+
+const ga=x=>7*(x-.22)**2+.7*x,gl=(x,T)=>5*(x-.68)**2-.2*x+(900-T)*.006,xx=lin(0,1,501);
+function render(){let T=value("temperature",0," K"),[_,a,b,m]=D.states[Math.round((T-650)/10)],A=xx.map(x=>[x,ga(x)]),B=xx.map(x=>[x,gl(x,T)]);
+ E("status").textContent="xα = "+fmt(a,3)+"; xL = "+fmt(b,3);
+ const p=plot("chart",{xlim:[-.02,1.02],ylim:dataRange([...A,...B].map(v=>v[1])),xlabel:"Mole fraction of B, xB",ylabel:"Molar Gibbs free energy (schematic)"});
+ p.grid();p.curve(A,BLUE);p.curve(B,ORANGE);p.curve([[a,ga(a)],[b,gl(b,T)]],GRAY,2,"5 4");p.dot(a,ga(a),BLUE,6);p.dot(b,gl(b,T),ORANGE,6);
+ p.add(txt(p.X(a)+9,p.Y(ga(a))-12,"xα = "+fmt(a,3),"annotation","start"));p.add(txt(p.X(b)-9,p.Y(gl(b,T))+18,"xL = "+fmt(b,3),"annotation","end"));p.finish()}
+bind(["temperature"],render);render();
+})();</script></body></html>

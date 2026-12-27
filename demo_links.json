@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "base_url": "https://sinclacw.github.io/MTRL378-demos/",
+  "topics": {
+    "M1T1": [
+      {
+        "heading": "Interactive — Follow the stable state as aluminium is heated",
+        "path": "module1/M1T1_aluminium_phase_stability.html",
+        "link_text": "Launch aluminium phase stability experiment"
+      }
+    ],
+    "M1T2": [
+      {
+        "heading": "Interactive — From separated materials to an ideal solution",
+        "path": "module1/M1T2_experiment_1_ideal_mixing.html",
+        "link_text": "Launch ideal mixing experiment"
+      },
+      {
+        "heading": "Interactive — Entropy of mixing",
+        "path": "module1/M1T2_experiment_2_entropy_of_mixing.html",
+        "link_text": "Launch entropy of mixing experiment"
+      },
+      {
+        "heading": "Interactive — Find the chemical potentials from the tangent",
+        "path": "module1/M1T2_experiment_3_chemical_potentials.html",
+        "link_text": "Launch chemical potential experiment"
+      }
+    ],
+    "M1T3": [
+      {
+        "heading": "Interactive — How the interaction parameter affects the enthalpy of mixing",
+        "path": "module1/M1T3_experiment_1_enthalpy_of_mixing.html",
+        "link_text": "Launch enthalpy of mixing experiment"
+      },
+      {
+        "heading": "Interactive — Enthalpy versus entropy",
+        "path": "module1/M1T3_experiment_2_enthalpy_versus_entropy.html",
+        "link_text": "Launch enthalpy versus entropy experiment"
+      },
+      {
+        "heading": "Interactive — The changing shape of the free-energy curve",
+        "path": "module1/M1T3_experiment_3_free_energy_shape.html",
+        "link_text": "Launch free-energy shape experiment"
+      }
+    ],
+    "M1T4": [
+      {
+        "heading": "Interactive — Explore the two-phase construction",
+        "path": "module1/M1T4_experiment_1_common_tangent.html",
+        "link_text": "Launch common tangent experiment"
+      },
+      {
+        "heading": "Interactive — Test a composition fluctuation",
+        "path": "module1/M1T4_experiment_2_composition_fluctuation.html",
+        "link_text": "Launch composition fluctuation experiment"
+      },
+      {
+        "heading": "Interactive — Solid–liquid coexistence",
+        "path": "module1/M1T4_experiment_3_solid_liquid_equilibrium.html",
+        "link_text": "Launch solid–liquid equilibrium experiment"
+      },
+      {
+        "heading": "Interactive — Crossing the eutectic temperature",
+        "path": "module1/M1T4_experiment_4_eutectic_equilibrium.html",
+        "link_text": "Launch eutectic equilibrium experiment"
+      }
+    ],
+    "M1T5": [
+      {
+        "heading": "Interactive 1 — Explore the actual Ag–Cu free energies",
+        "path": "module1/M1T5_experiment_1_AgCu_free_energies.html",
+        "link_text": "Launch Ag–Cu free energy experiment"
+      },
+      {
+        "heading": "Interactive 2 — From common tangents to microstructures",
+        "path": "module1/M1T5_experiment_2_AgCu_phase_diagram.html",
+        "link_text": "Launch Ag–Cu phase diagram experiment",
+        "replace_text": [
+          {
+            "old": "Choose an experimental alloy composition and turn on **Show micrograph** to compare the phase diagram with an experimental microstructure after solidification.",
+            "new": "Choose an alloy composition and show its cooling path on the phase diagram. The experimental micrographs remain in the course notebook; the public standalone demonstration contains the thermodynamic plots."
+          },
+          {
+            "old": "The left panel shows the free energies at the selected temperature; the middle panel records the contact compositions over the full temperature range.",
+            "new": "The left panel shows the free energies at the selected temperature; the right panel records the contact compositions over the full temperature range."
+          }
+        ]
+      },
+      {
+        "heading": "Interactive 3 — Explore the Cu–Nb free energies and microstructures",
+        "path": "module1/M1T5_experiment_3_CuNb_phase_diagram.html",
+        "link_text": "Launch Cu–Nb phase diagram experiment",
+        "replace_text": [
+          {
+            "old": "Use the micrograph selector to compare the supplied Cu–Nb images at different nominal Nb contents.",
+            "new": "The experimental Cu–Nb images remain in the course notebook; the public standalone demonstration contains the free-energy curves and phase diagram."
+          },
+          {
+            "old": "How does increasing the nominal Nb content change the relative amounts and arrangement of the regions visible in the micrographs?",
+            "new": "How should increasing the Nb content change the equilibrium relative amounts of FCC and BCC? Compare with the experimental images if available."
+          }
+        ]
+      }
+    ],
+    "M1T6": [
+      {
+        "heading": "Explore ordering on the FCC lattice",
+        "path": "module1/M1T6_experiment_1_ordered_crystal_structures.html",
+        "link_text": "Launch ordered crystal structure viewer"
+      },
+      {
+        "heading": "Interactive: see what chain connectivity changes",
+        "path": "module1/M1T6_experiment_2_polymer_chain_connectivity.html",
+        "link_text": "Launch polymer chain connectivity experiment"
+      },
+      {
+        "heading": "Interactive — From free-energy curves to a polymer phase diagram",
+        "path": "module1/M1T6_experiment_3_polymer_phase_diagram.html",
+        "link_text": "Launch polymer phase diagram experiment"
+      }
+    ],
+    "M1T7": [
+      {
+        "heading": "3. Interactive — The effect of capillarity on the solvus",
+        "path": "module1/M1T7_experiment_1_capillarity_solvus.html",
+        "link_text": "Launch capillarity and solvus experiment"
+      },
+      {
+        "heading": "4.2 Normal grain growth",
+        "path": "module1/M1T7_experiment_2_normal_grain_growth.html",
+        "link_text": "Launch normal grain growth experiment",
+        "replace_text": [
+          {
+            "old": "Run the simulation, then press Play or move the snapshot slider.",
+            "new": "Open the standalone experiment, then press Play or move the snapshot slider."
+          },
+          {
+            "old": "The default calculation is a $256\\times256$ grid evolved for 2,200 MCS. It may take some time, particularly on a first run when the Monte Carlo functions are compiled. The runtime scales approximately with the number of sites, neighbour count and MCS.",
+            "new": "The standalone experiment shows a precomputed 256 × 256 grid evolved for 2,200 MCS."
+          }
+        ]
+      },
+      {
+        "heading": "4.4 Recrystallization in elongated, deformed grains",
+        "path": "module1/M1T7_experiment_3_recrystallization.html",
+        "link_text": "Launch recrystallization experiment",
+        "replace_text": [
+          {
+            "old": "The initial seed count, radius, stored energy, elongation and relative mobility are editable in the next cell.",
+            "new": "The standalone experiment displays a precomputed trajectory with the notebook’s default seed count, radius, stored energy, elongation and relative mobility."
+          }
+        ]
+      },
+      {
+        "heading": "4.5 A preview of transformation kinetics: the JMAK model",
+        "path": "module1/M1T7_experiment_4_JMAK_fit.html",
+        "link_text": "Launch JMAK fitting experiment"
+      }
+    ],
+    "M2T1": [
+      {
+        "heading": "Computer experiment 1 — Thermally activated jumps",
+        "path": "module2/M2T1_experiment_1_thermal_activation.html",
+        "link_text": "Launch thermally activated jumps experiment"
+      },
+      {
+        "heading": "Computer experiment 2 — From random jumps to concentration smoothing",
+        "path": "module2/M2T1_experiment_2_concentration_smoothing.html",
+        "link_text": "Launch concentration-smoothing experiment",
+        "replace_text": [
+          {
+            "old": "Run both code cells, then press Play or move the frame slider.",
+            "new": "Open the standalone experiment, then press Play or move the frame slider."
+          }
+        ]
+      }
+    ]
+  }
+}
