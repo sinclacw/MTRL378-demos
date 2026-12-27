@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Requested current versus transport limit | MTRL 378</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1180px;margin:auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}h2{font-size:18px;margin:8px 0}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.control{flex:1 1 180px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button,select{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.control select{width:100%;margin-top:3px}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state span:empty{display:none}.two,.three,.mdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}.three,.mdgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mdgrid .full{grid-column:span 3}.plot{display:block;width:100%;height:auto}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:14px}.plot .annotation{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.legend{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:2px 0 9px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}figure{margin:0;text-align:center}figure img,canvas{width:100%;height:auto;max-width:420px;display:block;margin:auto}figure img{border:1px solid #cbd6dc}figcaption{font-size:13px;color:#526570;margin-top:5px}.bar{display:block;width:100%;height:auto}.summary{font-size:14px;margin:10px 0 0;padding:12px;background:#f7f9fa;border-radius:6px}.summary table{border-collapse:collapse;width:100%}.summary td,.summary th{padding:5px 8px;text-align:right;border-bottom:1px solid #dee6eb}.summary td:first-child,.summary th:first-child{text-align:left}.group-title{font-weight:600;color:#3e5566;margin:5px 0;text-align:center}.compact{font-size:13px}.muted{color:#526570}@media(max-width:850px){.three,.mdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mdgrid .full{grid-column:span 2}}@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.two,.three,.mdgrid{grid-template-columns:1fr;gap:4px}.mdgrid .full{grid-column:span 1}.legend{font-size:12px}} .schematic{margin-top:-5px} .chartnote{font:13px/1.4 system-ui, sans-serif;color:#526570;text-align:center;margin:0 0 4px}.diagnostics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin-top:12px;background:#f7f9fa;border-radius:6px;padding:10px 12px;font-size:13px;font-variant-numeric:tabular-nums}.diagnostics span{min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))}} </style></head><body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 2, Topic 4</div><h1>Requested current versus transport limit</h1><p>Select a requested C-rate and follow lithium removal from a planar cathode particle. Compare the interface advance and the concentration gradient as the requested current becomes transport-limited.</p><section class="experiment"><div class="toolbar"><div class="control"><label for="rate">Requested rate</label><select id="rate"><option value="0.2">Low (0.2 C)</option><option value="1" selected>Moderate (1 C)</option><option value="3">High (3 C)</option></select></div><div class="control"><div class="slider-line"><label for="time">Fraction of predicted run</label><output id="timev"></output></div><input id="time" type="range" min="0" max="100" value="35" step="1"><div class="endpoints"><span>Start</span><span>Complete</span></div></div><button id="play" type="button">Play</button><button id="reset" type="button">Reset time</button></div><div class="state" aria-live="polite"><span id="elapsed"></span><span id="front"></span><span id="actual"></span><span id="regime"></span></div><div class="legend"><span><i class="swatch" style="background:#c17a25"></i>α: FePO₄</span><span><i class="swatch" style="background:#2674ad"></i>β: LiFePO₄ / interface position</span><span><i class="swatch" style="background:#27805b"></i>Actual current</span><span><i class="swatch" style="background:#687681"></i>Requested rate / switch (dashed)</span></div><div class="two"><svg id="profile" class="plot" role="img" aria-label="profile graph" viewBox="0 0 650 365"></svg><svg id="advance" class="plot" role="img" aria-label="advance graph" viewBox="0 0 650 365"></svg><svg id="zoom" class="plot" role="img" aria-label="zoom graph" viewBox="0 0 650 365"></svg><svg id="current" class="plot" role="img" aria-label="current graph" viewBox="0 0 650 365"></svg></div><div class="diagnostics"><span id="surface"></span><span id="critical"></span><span id="completeTime"></span><span id="switch"></span></div></section><p class="note">Model parameters: H = 200 nm, initial FePO₄ layer = 5 nm, Dα = 1.65 × 10⁻¹⁵ m²/s. Local equilibrium xα and xβ are calculated from the preceding regular-solution demonstration. The C-rate is defined relative to transforming the full depth H, including the initial layer. The displayed current at completion is the value immediately before the front reaches H. The assumed current cap at xₛ = 0 is a teaching model, not a quantitative description of constant-voltage EV charging.</p><section class="questions"><h2>As you explore, consider:</h2><ul><li>Why is growth linear before the current cap is reached?</li><li>What changes when the surface concentration reaches zero?</li><li>Does increasing the requested current from 1C to 3C reduce the transformation time by a factor of three?</li></ul></section><noscript>Enable JavaScript to use the experiment.</noscript></main><script id="data" type="application/json">{"xa":0.005549124626222787,"xb":0.9944508753737772}</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent);
+const BLUE="#2674ad",RED="#b13e52",GREEN="#27805b",PURPLE="#8755a1",ORANGE="#c17a25",GRAY="#687681",DARK="#214e78";
+const fmt=(x,n=3)=>Number(x).toFixed(n),pc=x=>fmt(x*100,1)+"%",clip=(x,a,b)=>Math.max(a,Math.min(x,b)),lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function interp(x,a,b){let j=a.findIndex(v=>v>=x);if(j<=0)return j===0?b[0]:b.at(-1);let w=(x-a[j-1])/(a[j]-a[j-1]);return b[j-1]+w*(b[j]-b[j-1]);}
+function rng(v,pad=.08){let a=v.filter(Number.isFinite),lo=Math.min(...a),hi=Math.max(...a),d=Math.max((hi-lo)*pad,.00001);return [lo-d,hi+d]}
+function ticks(lo,hi,n=5){let a=Math.min(lo,hi),b=Math.max(lo,hi),raw=(b-a)/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*p>=raw)*p,o=[];for(let x=Math.ceil(a/s)*s;x<=b+s*1e-8;x+=s)o.push(+x.toPrecision(8));return o}
+function text(x,y,s,cls="tick",anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
+function line(x1,y1,x2,y2,c="#dce4e9",w=1,dash="",alpha=1){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+function rect(x,y,w,h,c,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+extra+'/>'}
+function plot(id,opt){
+ let {xr,yr,title="",xl="",yl="",xt=null,yt=null}=opt,el=$(id),[,,W,H]=el.getAttribute("viewBox").split(/\s+/).map(Number),l=77,r=W-20,t=title?35:20,b=H-57,
+ X=x=>l+(r-l)*(x-xr[0])/(xr[1]-xr[0]),Y=y=>b-(b-t)*(y-yr[0])/(yr[1]-yr[0]);
+ let o=text((l+r)/2,18,title,"title")+rect(l,t,r-l,b-t,"#fff")+'<defs><clipPath id="clip-'+id+'">'+rect(l,t,r-l,b-t,"white")+'</clipPath></defs>';
+ function grid(){for(let x of xt||ticks(...xr)){o+=line(X(x),t,X(x),b)+text(X(x),b+19,x)}
+ for(let y of yt||ticks(...yr)){o+=line(l,Y(y),r,Y(y))+text(l-8,Y(y)+4,y,"tick","end")}
+ o+=line(l,t,l,b,"#81939e",1.2)+line(l,b,r,b,"#81939e",1.2)+text((l+r)/2,H-10,xl,"axis-label")+'<text transform="translate(18 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(yl)+'</text>';
+ o+='<g clip-path="url(#clip-'+id+')">';}
+ function curve(points,c=BLUE,w=2.5,dash="",alpha=1){let d="",start=true;for(let p of points){if(!p||!p.every(Number.isFinite)){start=true;continue}d+=(start?"M":" L")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2);start=false;}o+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+ function v(x,c=GRAY,d="5 4"){o+=line(X(x),t,X(x),b,c,1.4,d)}
+ function h(y,c=GRAY,d="5 4"){o+=line(l,Y(y),r,Y(y),c,1.4,d)}
+ function dot(x,y,c=BLUE,rad=4,stroke="#fff"){o+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+rad+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="1.2"/>'}
+ function label(x,y,s,c="#34434b",anchor="middle"){o+=text(X(x),Y(y),s,"annotation",anchor,'style="fill:'+c+'"')}
+ function band(x,lo,hi,c){let p=x.map((v,i)=>[X(v),Y(lo[i])]).concat(x.map((v,i)=>[X(v),Y(hi[i])]).reverse());o+='<polygon points="'+p.map(v=>v.join(",")).join(" ")+'" fill="'+c+'" opacity=".15"/>'}
+ function shade(x1,x2,c,alpha=.12){o+=rect(X(Math.min(x1,x2)),t,Math.abs(X(x2)-X(x1)),b-t,c,'opacity="'+alpha+'"')}
+ function area(points,c=BLUE,baseline=0,alpha=.13){if(!points.length)return;let a=[[points[0][0],baseline],...points,[points.at(-1)[0],baseline]];o+='<polygon points="'+a.map(v=>X(v[0])+","+Y(v[1])).join(" ")+'" fill="'+c+'" opacity="'+alpha+'"/>'}
+ function finish(){el.innerHTML=o+'</g>'}
+ return {grid,curve,v,h,dot,label,band,area,shade,finish,X,Y}
+}
+function value(id,output,val){$(output).textContent=val;$(id).setAttribute("aria-valuetext",val)}
+function play(slider,button,render,delay=150){let timer=null;let stop=()=>{if(timer!==null)clearInterval(timer);timer=null;$(button).textContent="Play"};$(button).addEventListener("click",()=>{if(timer!==null){stop();return}if(+$(slider).value>=+$(slider).max)$(slider).value=0;render();$(button).textContent="Pause";timer=setInterval(()=>{if(+$(slider).value>=+$(slider).max){stop();return}$(slider).value=+$(slider).value+1;render()},delay)});return stop;}
+function points(x,y){return x.map((v,i)=>[v,y[i]])}
+// M2T4 reviewed notebook equations, SI units internally.
+function oxidationProperties(T_C,p_atm,t_hours,x0_nm){
+  const N_A=6.02214076e23,c_ox=2200/.06008,Cs_ref=5.2e16*1e6/N_A,T_K=T_C+273.15;
+  const D=Math.exp(-19.22-10727/T_K),Cs=Cs_ref*p_atm,Kp=2*D*Cs/c_ox;
+  const x0=x0_nm*1e-9,x=Math.sqrt(x0*x0+Kp*t_hours*3600),J=D*Cs/x,v=J/c_ox;
+  const targetHours=Math.max(0,((100e-9)**2-x0*x0)/Kp/3600);
+  return {D,Cs,Kp,x,J,v,targetHours};
+}
+function lfpScenario(rate,xa,xb){
+  const H=200e-9,ell0=5e-9,Dalpha=1.65e-15,delta_x=xb-xa;
+  const q=rate*H*delta_x/3600,k=Dalpha*xa/delta_x,ellc=Dalpha*xa/q;
+  const tc=ellc<=ell0?0:delta_x*(ellc-ell0)/q,ellSwitch=ellc<=ell0?ell0:ellc;
+  const tEnd=ellc>=H?delta_x*(H-ell0)/q:tc+(H*H-ellSwitch*ellSwitch)/(2*k);
+  function state(t){
+    t=Math.max(0,t);let ell,actual,capped;
+    if(t<=tc&&ellc>ell0){ell=ell0+q*t/delta_x;actual=q;capped=false;}
+    else{ell=Math.sqrt(ellSwitch*ellSwitch+2*k*(t-tc));actual=Dalpha*xa/ell;capped=true;}
+    ell=Math.min(ell,H);actual=Math.min(q,Dalpha*xa/ell);
+    const xs=Math.max(0,xa-actual*ell/Dalpha);
+    return {ell,actual,xs,capped,rateActual:actual/q*rate,complete:ell>=H*(1-1e-12)};
+  }
+  return {H,ell0,Dalpha,delta_x,q,tc,ellc,tEnd,state};
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={oxidationProperties,lfpScenario};
+
+function render(){
+ let rate=+$("rate").value,f=+$("time").value/100,a=lfpScenario(rate,D.xa,D.xb),t=f*a.tEnd,s=a.state(t),ell=s.ell*1e9,xx=a.H*1e9,hr=t/3600,end=a.tEnd/3600,tc=a.tc/3600;
+ value("time","timev",fmt(f,2)+"  ·  "+fmt(hr,3)+" h");
+ $("elapsed").textContent="Elapsed time: "+fmt(hr,3)+" h";$("front").textContent="FePO₄ layer: "+fmt(ell,1)+" nm";$("actual").textContent="Actual rate: "+fmt(s.rateActual,3)+" C";
+ $("regime").textContent=s.complete?"Transformation complete (rate just before completion)":s.capped?"Diffusion-limited (illustrative cap)":"Constant-current regime";
+ $("surface").textContent="Surface xₛ = "+fmt(s.xs,5);$("critical").textContent="Critical thickness = "+fmt(a.ellc*1e9,1)+" nm";$("completeTime").textContent="Predicted completion time = "+fmt(end,3)+" h";
+ $("switch").textContent=a.ellc>=a.H?"Transport limit not reached before completion":a.ellc<=a.ell0?"Transport-limited from start":"Current cap reached after "+fmt(tc,3)+" h";
+ let p=plot("profile",{xr:[0,200],yr:[-.05,1.05],title:"Concentration profile",xl:"Depth from surface (nm)",yl:"Li site fraction, x",xt:[0,50,100,150,200],yt:[0,.2,.4,.6,.8,1]});
+ p.grid();p.shade(0,ell,ORANGE,.12);if(!s.complete)p.shade(ell,200,BLUE,.09);p.curve([[0,s.xs],[ell,D.xa]],ORANGE,2.7);
+ if(!s.complete){p.curve([[ell,D.xb],[200,D.xb]],BLUE,2.7);p.curve([[ell,D.xa],[ell,D.xb]],DARK,1.5,"3 4");p.dot(ell,D.xa,DARK,4);p.dot(ell,D.xb,DARK,4);}
+ else p.label(100,.78,"Transformation complete",DARK);p.finish();
+ p=plot("zoom",{xr:[0,200],yr:[0,D.xa*1.2],title:"FePO₄ profile — zoomed",xl:"Depth from surface (nm)",yl:"Li site fraction, x",xt:[0,50,100,150,200],yt:[0,.001,.002,.003,.004,.005,.006]});
+ p.grid();p.shade(0,ell,ORANGE,.09);p.h(D.xa,GRAY,"3 4");p.curve([[0,s.xs],[ell,D.xa]],ORANGE,2.8);p.dot(0,s.xs,ORANGE,4);p.dot(ell,D.xa,ORANGE,4);p.finish();
+ let tt=lin(0,a.tEnd,350);if(a.tc>0&&a.tc<a.tEnd)tt.push(a.tc);tt.sort((x,y)=>x-y);
+ let history=tt.map(x=>[x/3600,a.state(x)]);
+ p=plot("advance",{xr:[0,end],yr:[0,212],title:"Interface advance",xl:"Time (h)",yl:"FePO₄ thickness (nm)"});
+ p.grid();p.curve(history.map(([x,y])=>[x,y.ell*1e9]),BLUE,2.6);if(a.tc>0&&a.tc<a.tEnd)p.v(tc,GRAY,"5 4");p.v(hr,RED,"3 4");p.dot(hr,ell,DARK,4.8);p.finish();
+ p=plot("current",{xr:[0,end],yr:[0,rate*1.12],title:"Requested vs transport-limited current",xl:"Time (h)",yl:"C-rate"});
+ p.grid();p.h(rate,GRAY,"5 4");p.curve(history.map(([x,y])=>[x,y.rateActual]),GREEN,2.6);if(a.tc>0&&a.tc<a.tEnd)p.v(tc,GRAY,"5 4");p.v(hr,RED,"3 4");p.dot(hr,s.rateActual,DARK,4.8);p.finish();
+}
+$("rate").addEventListener("change",render);$("time").addEventListener("input",render);let stop=play("time","play",render,115);$("reset").addEventListener("click",()=>{stop();$("time").value=0;render()});render();
+})();</script></body></html>

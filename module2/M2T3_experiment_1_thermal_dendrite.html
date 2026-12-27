@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Growing a thermal dendrite | MTRL 378</title><style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1080px;margin:0 auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{background:#f2f6f8;border-radius:8px;padding:13px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.control{min-width:0}.slider-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.action-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;grid-column:1/-1}.action-row button,.playback button,select{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}button.primary{background:#377ab5;color:white;border-color:#377ab5;font-weight:600}button:hover:not(:disabled){filter:brightness(.94)}button:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}select{width:100%;margin-top:3px}.statusbox{margin:12px 0;padding:11px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px}.statusbox p{margin:3px 0}.statusbox strong{font-weight:600}.runparams{font-size:13px;color:#425c6a}.pending{color:#9b5719;font-weight:600}.progressrow{display:flex;gap:12px;align-items:center;margin-top:8px}.progressrow progress{height:10px;flex:1 1 auto;accent-color:#377ab5;min-width:30px}.progressrow span{font-size:12px;color:#526570;white-space:nowrap;font-variant-numeric:tabular-nums}.playback{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}.playback .control{flex:1 1 210px}.state{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:8px 0 12px;font-size:14px;font-variant-numeric:tabular-nums;color:#3e5566}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.plots figure{margin:0;text-align:center;min-width:0}.plots h2{font-size:16px;font-weight:600;margin:0 0 9px;min-height:24px}.plots canvas{display:block;width:100%;height:auto;max-width:500px;border:1px solid #8496a3;background:#f6f8f9;margin:auto;aspect-ratio:1}.colorbar{margin:10px auto 0;max-width:500px;width:100%;height:13px;border:1px solid #a9b8c2;border-radius:2px}.scale{position:relative;height:22px;font-size:12px;max-width:500px;margin:0 auto;color:#415461}.scale span{position:absolute;transform:translateX(-50%);top:2px}.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}.scale-label{font-size:13px;color:#526570;margin:0 0 5px}.plots figcaption{font-size:13px;color:#526570}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}.note{font-size:13px;color:#526570;margin-top:12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 8px}.toolbar{padding:10px;grid-template-columns:1fr;gap:12px}.plots{grid-template-columns:1fr;gap:18px}.plots canvas{max-width:420px}.colorbar,.scale{max-width:420px}.state{gap:5px 15px}.playback{gap:6px}}
+</style></head><body><main>
+<div class="kicker">MTRL 378 · Phase Transformations · Module 2, Topic 3</div><h1>Growing a thermal dendrite</h1><p>Change one parameter at a time and run the phase-field simulation. Observe how latent heat, undercooling and preferred crystallographic directions affect the advancing solid–liquid interface.</p>
+<section class="experiment" aria-label="Thermal dendrite simulation"><div class="toolbar"><div class="control"><div class="slider-line"><label for="initialT">Initial liquid temperature</label><output id="initialTv" for="initialT"></output></div><input id="initialT" type="range" min="-0.4" max="0.8" step="0.1" value="0"><div class="endpoints"><span>−0.4</span><span>0.8</span></div></div><div class="control"><div class="slider-line"><label for="latent">Latent heat feedback, K</label><output id="latentv" for="latent"></output></div><input id="latent" type="range" min="0" max="18" step="1" value="9"><div class="endpoints"><span>0</span><span>3.5</span></div></div><div class="control"><div class="slider-line"><label for="anisotropy">Anisotropy, δ</label><output id="anisotropyv" for="anisotropy"></output></div><input id="anisotropy" type="range" min="0" max="0.1" step="0.01" value="0.05"><div class="endpoints"><span>0</span><span>0.10</span></div></div><div class="control"><label for="symmetry">Crystallographic symmetry</label><select id="symmetry"><option value="4" selected>Fourfold</option><option value="6">Sixfold</option></select></div><div class="action-row"><button id="run" type="button" class="primary">Run simulation</button><button id="cancel" type="button" disabled>Cancel</button><button id="defaults" type="button">Restore defaults</button><span id="driving" class="runparams"></span></div></div>
+<div class="statusbox"><p id="status" role="status">Preparing simulation…</p><p id="runParams" class="runparams"></p><p id="pending" class="pending" hidden>Settings changed. The displayed fields belong to the previous run. Click Run simulation to apply the new settings.</p><div class="progressrow"><progress id="progress" max="2000" value="0" aria-label="Simulation progress"></progress><span id="progressText"></span></div></div>
+<div class="playback"><button type="button" id="play" disabled>Play</button><button type="button" id="resetFrame" disabled>Restart playback</button><div class="control"><div class="slider-line"><label for="frame">Saved frame</label><output id="framev"></output></div><input id="frame" type="range" min="0" max="0" step="1" value="0" disabled><div class="endpoints"><span>Initial seed</span><span>Latest step</span></div></div></div>
+<div class="state"><span id="stepInfo"></span><span id="phaseInfo"></span><span id="heatInfo"></span></div><div class="plots"><figure><h2>Temperature and solid–liquid boundary</h2><canvas id="temperatureCanvas" width="600" height="600" role="img" aria-label="Temperature field with black solid–liquid contour"></canvas><div class="colorbar" style="background:linear-gradient(to right,rgb(59,76,192) 0.00%,rgb(76,102,214) 5.88%,rgb(95,127,232) 11.76%,rgb(115,150,245) 17.65%,rgb(136,171,253) 23.53%,rgb(157,189,255) 29.41%,rgb(177,203,252) 35.29%,rgb(196,213,243) 41.18%,rgb(213,219,229) 47.06%,rgb(228,217,210) 52.94%,rgb(240,205,187) 58.82%,rgb(246,190,164) 64.71%,rgb(247,170,140) 70.59%,rgb(243,148,117) 76.47%,rgb(233,122,95) 82.35%,rgb(220,93,74) 88.24%,rgb(202,59,55) 94.12%,rgb(180,4,38) 100.00%,rgb(180,4,38) 100.00%)"></div><div class="scale"><span style="left:0%">−0.5</span><span style="left:29.411764705882355%">0</span><span style="left:58.82352941176471%">0.5</span><span style="left:88.23529411764706%">1.0</span><span style="left:100%">1.2</span></div><p class="scale-label">Dimensionless temperature</p><figcaption id="temperatureCaption"></figcaption></figure><figure><h2>Phase field</h2><canvas id="phaseCanvas" width="600" height="600" role="img" aria-label="Phase-field map, white liquid and black solid"></canvas><div class="colorbar" style="background:linear-gradient(to right,rgb(255,255,255) 0.00%,rgb(248,248,248) 5.88%,rgb(241,241,241) 11.76%,rgb(231,231,231) 17.65%,rgb(220,220,220) 23.53%,rgb(207,207,207) 29.41%,rgb(194,194,194) 35.29%,rgb(178,178,178) 41.18%,rgb(159,159,159) 47.06%,rgb(142,142,142) 52.94%,rgb(125,125,125) 58.82%,rgb(109,109,109) 64.71%,rgb(94,94,94) 70.59%,rgb(77,77,77) 76.47%,rgb(56,56,56) 82.35%,rgb(35,35,35) 88.24%,rgb(17,17,17) 94.12%,rgb(0,0,0) 100.00%,rgb(0,0,0) 100.00%)"></div><div class="scale"><span style="left:0%">0</span><span style="left:50%">0.5</span><span style="left:100%">1</span></div><p class="scale-label">Phase field, p</p><figcaption id="phaseCaption"></figcaption></figure></div></section>
+<p class="note">Simplified two-dimensional Kobayashi-style phase-field model, using the reviewed notebook's 201 × 201 grid, 2,000 steps, Δt = 10⁻⁴, Δx = 0.03 and dimensionless melting temperature T<sub>eq</sub> = 1. The boundaries of the temperature field remain at the initial liquid temperature. The phase-field contour is p = 0.5; the solid-like area is only a thresholded measure of p. The colour scale is fixed between runs and clips values outside its range. Gaussian noise uses a fixed, reproducible browser random-number sequence that differs from NumPy's original generator. The approximate anisotropic gradient term and square grid can introduce directional bias; these simulations illustrate mechanisms, not quantitative tip speeds or physical crystal shapes.</p>
+<section class="questions"><h2>As you explore, consider:</h2><ul><li>What happens as the initial liquid temperature decreases?</li><li>How does increasing latent heat alter the temperature field and subsequent growth?</li><li>What changes when anisotropy approaches zero, or when fourfold symmetry is replaced by sixfold symmetry?</li><li>Compare at the same simulation time, not just different snapshots. Can dendritic branching exist without strong crystallographic preference?</li></ul></section>
+<noscript>Enable JavaScript to run this experiment.</noscript></main><script>const COLORMAPS={"temperature":[[59,76,192],[60,78,194],[61,80,195],[62,81,197],[63,83,198],[64,85,200],[66,87,201],[67,88,203],[68,90,204],[69,92,206],[70,94,207],[72,95,209],[73,97,210],[74,99,211],[75,100,213],[76,102,214],[78,104,216],[79,105,217],[80,107,218],[81,109,219],[83,110,221],[84,112,222],[85,114,223],[86,115,224],[88,117,225],[89,119,227],[90,120,228],[91,122,229],[93,124,230],[94,125,231],[95,127,232],[97,128,233],[98,130,234],[99,132,235],[100,133,236],[102,135,237],[103,136,238],[104,138,239],[106,139,239],[107,141,240],[108,143,241],[110,144,242],[111,146,243],[112,147,243],[114,149,244],[115,150,245],[117,151,246],[118,153,246],[119,154,247],[121,156,248],[122,157,248],[123,159,249],[125,160,249],[126,161,250],[128,163,250],[129,164,251],[130,166,251],[132,167,252],[133,168,252],[134,169,252],[136,171,253],[137,172,253],[139,173,253],[140,175,254],[141,176,254],[143,177,254],[144,178,254],[146,180,254],[147,181,254],[148,182,255],[150,183,255],[151,184,255],[152,185,255],[154,187,255],[155,188,255],[157,189,255],[158,190,255],[159,191,255],[161,192,255],[162,193,255],[163,194,254],[165,195,254],[166,196,254],[167,197,254],[169,198,253],[170,199,253],[171,200,253],[173,201,253],[174,201,252],[175,202,252],[177,203,252],[178,204,251],[179,205,251],[181,205,250],[182,206,250],[183,207,249],[185,208,249],[186,208,248],[187,209,248],[188,210,247],[190,210,246],[191,211,246],[192,212,245],[193,212,244],[195,213,244],[196,213,243],[197,214,242],[198,214,241],[199,215,240],[201,215,240],[202,216,239],[203,216,238],[204,217,237],[205,217,236],[206,218,235],[207,218,234],[209,218,233],[210,219,232],[211,219,231],[212,219,230],[213,219,229],[214,220,228],[215,220,227],[216,220,226],[217,220,225],[218,220,224],[219,220,222],[220,221,221],[221,220,220],[222,220,219],[223,219,217],[224,219,216],[225,218,214],[226,218,213],[227,217,211],[228,217,210],[229,216,209],[230,215,207],[231,215,206],[232,214,204],[233,213,203],[234,213,201],[234,212,200],[235,211,198],[236,211,197],[237,210,195],[237,209,194],[238,208,192],[239,207,191],[239,206,189],[240,205,187],[241,205,186],[241,204,184],[242,203,183],[242,202,181],[242,201,180],[243,200,178],[243,199,177],[244,198,175],[244,197,173],[245,196,172],[245,194,170],[245,193,169],[245,192,167],[246,191,166],[246,190,164],[246,189,162],[247,188,161],[247,186,159],[247,185,158],[247,184,156],[247,183,155],[247,181,153],[247,180,151],[247,179,150],[247,177,148],[247,176,147],[247,175,145],[247,173,144],[247,172,142],[247,170,140],[247,169,139],[247,168,137],[247,166,136],[246,165,134],[246,163,133],[246,162,131],[245,160,129],[245,159,128],[245,157,126],[245,156,125],[244,154,123],[244,152,122],[243,151,120],[243,149,119],[243,148,117],[242,146,116],[242,144,114],[241,143,113],[241,141,111],[240,139,110],[240,138,108],[239,136,107],[238,134,105],[238,132,104],[237,131,102],[236,129,101],[236,127,99],[235,125,98],[234,123,96],[233,122,95],[233,120,93],[232,118,92],[231,116,91],[230,114,89],[229,112,88],[228,110,86],[227,108,85],[227,107,84],[226,105,82],[225,103,81],[224,101,79],[223,99,78],[222,97,77],[221,95,75],[220,93,74],[218,90,73],[217,88,71],[216,86,70],[215,84,69],[214,82,68],[213,80,66],[212,78,65],[210,75,64],[209,73,63],[208,71,61],[207,69,60],[205,66,59],[204,64,58],[203,62,56],[202,59,55],[200,56,54],[199,54,53],[197,51,52],[196,48,50],[195,46,49],[193,43,48],[192,40,47],[190,36,46],[189,31,45],[187,27,44],[186,22,43],[184,18,42],[183,13,40],[181,9,39],[180,4,38]],"phase":[[255,255,255],[255,255,255],[254,254,254],[254,254,254],[253,253,253],[253,253,253],[252,252,252],[252,252,252],[251,251,251],[251,251,251],[250,250,250],[250,250,250],[249,249,249],[249,249,249],[248,248,248],[248,248,248],[247,247,247],[247,247,247],[247,247,247],[246,246,246],[246,246,246],[245,245,245],[245,245,245],[244,244,244],[244,244,244],[243,243,243],[243,243,243],[242,242,242],[242,242,242],[241,241,241],[241,241,241],[240,240,240],[240,240,240],[239,239,239],[238,238,238],[238,238,238],[237,237,237],[236,236,236],[236,236,236],[235,235,235],[234,234,234],[233,233,233],[233,233,233],[232,232,232],[231,231,231],[231,231,231],[230,230,230],[229,229,229],[228,228,228],[228,228,228],[227,227,227],[226,226,226],[225,225,225],[225,225,225],[224,224,224],[223,223,223],[223,223,223],[222,222,222],[221,221,221],[220,220,220],[220,220,220],[219,219,219],[218,218,218],[218,218,218],[217,217,217],[216,216,216],[215,215,215],[214,214,214],[213,213,213],[212,212,212],[212,212,212],[211,211,211],[210,210,210],[209,209,209],[208,208,208],[207,207,207],[206,206,206],[205,205,205],[204,204,204],[204,204,204],[203,203,203],[202,202,202],[201,201,201],[200,200,200],[199,199,199],[198,198,198],[197,197,197],[197,197,197],[196,196,196],[195,195,195],[194,194,194],[193,193,193],[192,192,192],[191,191,191],[190,190,190],[190,190,190],[189,189,189],[187,187,187],[186,186,186],[185,185,185],[184,184,184],[182,182,182],[181,181,181],[180,180,180],[179,179,179],[178,178,178],[176,176,176],[175,175,175],[174,174,174],[173,173,173],[171,171,171],[170,170,170],[169,169,169],[168,168,168],[167,167,167],[165,165,165],[164,164,164],[163,163,163],[162,162,162],[160,160,160],[159,159,159],[158,158,158],[157,157,157],[156,156,156],[154,154,154],[153,153,153],[152,152,152],[151,151,151],[149,149,149],[148,148,148],[147,147,147],[146,146,146],[145,145,145],[144,144,144],[143,143,143],[142,142,142],[141,141,141],[140,140,140],[138,138,138],[137,137,137],[136,136,136],[135,135,135],[134,134,134],[133,133,133],[132,132,132],[131,131,131],[130,130,130],[129,129,129],[127,127,127],[126,126,126],[125,125,125],[124,124,124],[123,123,123],[122,122,122],[121,121,121],[120,120,120],[119,119,119],[118,118,118],[117,117,117],[115,115,115],[114,114,114],[113,113,113],[112,112,112],[111,111,111],[110,110,110],[109,109,109],[108,108,108],[107,107,107],[106,106,106],[105,105,105],[104,104,104],[103,103,103],[102,102,102],[101,101,101],[100,100,100],[99,99,99],[98,98,98],[97,97,97],[96,96,96],[95,95,95],[94,94,94],[93,93,93],[92,92,92],[91,91,91],[90,90,90],[88,88,88],[87,87,87],[86,86,86],[85,85,85],[84,84,84],[83,83,83],[82,82,82],[81,81,81],[80,80,80],[78,78,78],[77,77,77],[75,75,75],[74,74,74],[72,72,72],[71,71,71],[70,70,70],[68,68,68],[67,67,67],[65,65,65],[64,64,64],[63,63,63],[61,61,61],[60,60,60],[58,58,58],[57,57,57],[56,56,56],[54,54,54],[53,53,53],[51,51,51],[50,50,50],[48,48,48],[47,47,47],[46,46,46],[44,44,44],[43,43,43],[41,41,41],[40,40,40],[39,39,39],[37,37,37],[36,36,36],[35,35,35],[34,34,34],[33,33,33],[31,31,31],[30,30,30],[29,29,29],[28,28,28],[27,27,27],[26,26,26],[24,24,24],[23,23,23],[22,22,22],[21,21,21],[20,20,20],[19,19,19],[17,17,17],[16,16,16],[15,15,15],[14,14,14],[13,13,13],[12,12,12],[10,10,10],[9,9,9],[8,8,8],[7,7,7],[6,6,6],[5,5,5],[3,3,3],[2,2,2],[1,1,1],[0,0,0]]};
+/* MTRL 378 — M2T3
+   Classroom Kobayashi-style model ported from the reviewed notebook.
+   Double precision state; Float32 snapshots for browser plotting only.
+   Same finite-difference update, noise distribution, and fixed edges.
+   JS RNG sequence is distinct from NumPy's, but reproducible between runs.
+*/
+function createStepper(config, overrides={}) {
+  const N=overrides.N??201, steps=overrides.steps??2000, saveEvery=overrides.saveEvery??40;
+  const dx=.03,dt=1e-4,tau=.0003,epsBar=.01,theta0=0,alpha=.9,gamma=10,Teq=1;
+  const noiseAmp=overrides.noiseAmp??.0005, size=N*N,dx2=dx*dx;
+  const Ti=Number(config.initialT),K=Number(config.latent),delta=Number(config.anisotropy),sym=Number(config.symmetry);
+  if(!Number.isFinite(Ti)||Ti<-.400000001||Ti>.800000001||!Number.isFinite(K)||K<0||K>3.500000001||!Number.isFinite(delta)||delta<0||delta>.100000001||![4,6].includes(sym))throw Error("Invalid simulation parameters.");
+  let p=new Float64Array(size),T=new Float64Array(size),q=new Float64Array(size),U=new Float64Array(size),step=0;
+  let c=.5*(N-1);
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const k=i*N+j,r=Math.sqrt(((j-c)*dx)**2+((i-c)*dx)**2);
+    p[k]=.5*(1-Math.tanh((r-.12)/.02));T[k]=p[k]>.5?Teq:Ti;
+  }
+  // Identical deterministic noise sequence for every change of input parameters.
+  // xorshift32 uniform generator; Marsaglia polar transform to Gaussian noise.
+  let state=1,spare=0,hasSpare=false;
+  function uniform(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;}
+  function normal(){if(hasSpare){hasSpare=false;return spare;}let a,b,r;do{a=2*uniform()-1;b=2*uniform()-1;r=a*a+b*b;}while(r>=1||r===0);let v=Math.sqrt(-2*Math.log(r)/r);spare=b*v;hasSpare=true;return a*v;}
+  function advance(noiseOverride=null){
+    // Maintain previous p and T values on boundaries, matching original copy-first implementation.
+    q.set(p);U.set(T);
+    for(let i=1;i<N-1;i++){
+      const row=i*N;
+      for(let j=1;j<N-1;j++){
+        const k=row+j,v=p[k];
+        const px=.5*(p[k+1]-p[k-1])/dx,py=.5*(p[k+N]-p[k-N])/dx;
+        const theta=Math.atan2(py,px),eps=epsBar*(1+delta*Math.cos(sym*(theta-theta0)));
+        const lapP=(p[k+1]+p[k-1]+p[k+N]+p[k-N]-4*v)/dx2;
+        const mT=alpha/Math.PI*Math.atan(gamma*(Teq-T[k]));
+        const bulk=v*(1-v)*(v-.5+mT);
+        let p_t=(eps*eps*lapP+bulk)/tau;
+        if(noiseAmp>0)p_t+=noiseAmp*v*(1-v)*(noiseOverride?noiseOverride[k]:normal())/tau;
+        const val=v+dt*p_t;
+        q[k]=Math.max(0,Math.min(1,val));
+      }
+    }
+    for(let i=1;i<N-1;i++){
+      const row=i*N;
+      for(let j=1;j<N-1;j++){
+        const k=row+j,lapT=(T[k+1]+T[k-1]+T[k+N]+T[k-N]-4*T[k])/dx2;
+        U[k]=T[k]+dt*lapT+K*(q[k]-p[k]);
+      }
+    }
+    for(let j=0;j<N;j++){U[j]=Ti;U[(N-1)*N+j]=Ti;}
+    for(let i=0;i<N;i++){U[i*N]=Ti;U[i*N+N-1]=Ti;}
+    [p,q]=[q,p];[T,U]=[U,T];step++;
+  }
+  function snapshot(){
+    let solid=0,lo=Infinity,hi=-Infinity;
+    for(let i=0;i<size;i++){if(p[i]>.5)solid++;if(T[i]<lo)lo=T[i];if(T[i]>hi)hi=T[i];if(!Number.isFinite(p[i])||!Number.isFinite(T[i]))throw Error("Numerical instability encountered.");}
+    return {type:"frame",step,N,p:new Float32Array(p),T:new Float32Array(T),solid:solid/size,Tmin:lo,Tmax:hi};
+  }
+  return {N,steps,saveEvery,dt,advance,snapshot,get step(){return step},fields:()=>({p,T})};
+}
+function runSimulation(config,emit,isCancelled=()=>false){
+  let model;
+  try{model=createStepper(config);emit(model.snapshot());}catch(e){emit({type:"error",message:e.message});return;}
+  function chunk(){
+    if(isCancelled())return;
+    try{
+      const target=Math.min(model.steps,model.step+10);
+      while(model.step<target){
+        model.advance();
+        if(model.step%model.saveEvery===0)emit(model.snapshot());
+      }
+      if(model.step===model.steps){emit({type:"done",steps:model.steps});return;}
+      // Yield in both the worker and fallback to keep cancellation/painting responsive.
+      setTimeout(chunk,0);
+    }catch(e){emit({type:"error",message:e.message});}
+  }
+  setTimeout(chunk,0);
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={createStepper,runSimulation};
+
+const $=id=>document.getElementById(id),CLAMP=(v,a,b)=>Math.max(a,Math.min(b,v));
+const DEFAULT={initialT:0,latent:1.8,anisotropy:.05,symmetry:4};
+const KVALUES=Array.from({length:18},(_,i)=>i*.2).concat(3.5);
+const CFG_IDS=["initialT","latent","anisotropy","symmetry"];
+let frames=[],worker=null,workerUrl=null,token=0,running=false,playTimer=null,currentConfig=null,startTime=0,mode="",lastStatus="",complete=false;
+const cacheCanvas=document.createElement("canvas"),cctx=cacheCanvas.getContext("2d"),Tcanvas=$("temperatureCanvas"),Pcanvas=$("phaseCanvas");
+let cmap=COLORMAPS;
+function parameters(){return {initialT:+$("initialT").value,latent:+KVALUES[+$("latent").value].toFixed(1),anisotropy:+$("anisotropy").value,symmetry:+$("symmetry").value};}
+function updateReadouts(){
+ const c=parameters();$("initialTv").textContent=c.initialT.toFixed(1);$("latentv").textContent=c.latent.toFixed(1);$("anisotropyv").textContent=c.anisotropy.toFixed(2);
+ $("initialT").setAttribute("aria-valuetext",c.initialT.toFixed(1));$("latent").setAttribute("aria-valuetext",c.latent.toFixed(1));$("anisotropy").setAttribute("aria-valuetext",c.anisotropy.toFixed(2));
+ $("driving").textContent="Undercooling: "+(1-c.initialT).toFixed(1);
+ if(!running&&currentConfig){let modified=JSON.stringify(c)!==JSON.stringify(currentConfig);$("pending").hidden=!modified;}
+}
+function status(s){$("status").textContent=s;lastStatus=s;}
+function stopPlay(){if(playTimer!==null)clearInterval(playTimer);playTimer=null;$("play").textContent="Play";}
+function enableControls(active){
+ running=active;
+ for(let id of CFG_IDS)$(id).disabled=active;
+ $("run").disabled=active;$("defaults").disabled=active;$("cancel").disabled=!active;
+ $("frame").disabled=active||frames.length<2;$("play").disabled=active||frames.length<2;$("resetFrame").disabled=active||!frames.length;
+}
+function cleanupWorker(){
+ if(worker){worker.terminate();worker=null}
+ if(workerUrl){URL.revokeObjectURL(workerUrl);workerUrl=null}
+}
+function colorScale(canvas,data,N,isTemperature){
+ cacheCanvas.width=N;cacheCanvas.height=N;
+ let image=cctx.createImageData(N,N),a=image.data;
+ for(let row=0;row<N;row++)for(let col=0;col<N;col++){
+   const v=data[(N-1-row)*N+col],i=(row*N+col)*4;
+   let t=isTemperature?CLAMP((v+.5)/1.7,0,1):CLAMP(v,0,1),color=(isTemperature?cmap.temperature:cmap.phase)[Math.round(t*255)];
+   a[i]=color[0];a[i+1]=color[1];a[i+2]=color[2];a[i+3]=255;
+ }
+ cctx.putImageData(image,0,0);
+ const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.imageSmoothingEnabled=true;ctx.drawImage(cacheCanvas,0,0,canvas.width,canvas.height);
+ return ctx;
+}
+// Interpolated marching-squares contour p=0.5, rather than a pixel threshold outline.
+function interfaceContour(ctx,p,N,W,H){
+ let sx=W/N,sy=H/N,threshold=.5;
+ function point(x,y){return [(x+.5)*sx,H-(y+.5)*sy]}
+ function interp(a,b,x1,y1,x2,y2){let w=(threshold-a)/(b-a);return point(x1+(x2-x1)*w,y1+(y2-y1)*w);}
+ function seg(a,b){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
+ ctx.beginPath();
+ for(let i=0;i<N-1;i++)for(let j=0;j<N-1;j++){
+   const k=i*N+j,a=p[k],b=p[k+1],c=p[k+N+1],d=p[k+N];
+   let A=a>=threshold,B=b>=threshold,C=c>=threshold,D=d>=threshold;
+   if(A===B&&B===C&&C===D)continue;
+   const pts=[];
+   if(A!==B)pts.push(interp(a,b,j,i,j+1,i));
+   if(B!==C)pts.push(interp(b,c,j+1,i,j+1,i+1));
+   if(C!==D)pts.push(interp(c,d,j+1,i+1,j,i+1));
+   if(D!==A)pts.push(interp(d,a,j,i+1,j,i));
+   if(pts.length===2)seg(pts[0],pts[1]);
+   else if(pts.length===4){
+     // Resolve a checkerboard saddle using the cell-centre phase field.
+     if(((a+b+c+d)/4>=threshold)===A){seg(pts[0],pts[1]);seg(pts[2],pts[3]);}
+     else{seg(pts[0],pts[3]);seg(pts[1],pts[2]);}
+   }
+ }
+ ctx.strokeStyle="#111820";ctx.lineWidth=1.9;ctx.lineJoin="round";ctx.stroke();
+}
+function render(){
+ if(!frames.length)return;
+ let i=CLAMP(+$("frame").value||0,0,frames.length-1),f=frames[i];
+ $("frame").value=i;$("framev").textContent=i+" / "+(frames.length-1);
+ $("frame").setAttribute("aria-valuetext","Step "+f.step+"; time "+(f.step*1e-4).toFixed(3));
+ $("stepInfo").textContent="Step "+f.step.toLocaleString()+" / 2,000  ·  t = "+(f.step*1e-4).toFixed(3);
+ $("phaseInfo").textContent="Solid-like area (p > 0.5): "+(100*f.solid).toFixed(1)+"%";
+ $("heatInfo").textContent="Maximum T: "+f.Tmax.toFixed(2);
+ const ctx=colorScale(Tcanvas,f.T,f.N,true);interfaceContour(ctx,f.p,f.N,Tcanvas.width,Tcanvas.height);colorScale(Pcanvas,f.p,f.N,false);
+ $("temperatureCaption").textContent="Black contour: p = 0.5 (approximate interface)";
+ $("phaseCaption").textContent="White: liquid; black: solid";
+}
+function setProgress(step){let frac=step/2000;$("progress").value=step;$("progressText").textContent=Math.round(frac*100)+"% · "+step.toLocaleString()+" / 2,000 steps";}
+function accept(data,job){
+ if(job!==token||!running)return;
+ if(data.type==="frame"){
+   frames.push(data);setProgress(data.step);$("frame").max=frames.length-1;$("frame").value=frames.length-1;
+   render();
+ }else if(data.type==="done"){
+   cleanupWorker();complete=true;enableControls(false);setProgress(2000);
+   status("Simulation complete in "+((performance.now()-startTime)/1000).toFixed(1)+" s. Move the frame slider or press Play.");
+ }else if(data.type==="error"){
+   cleanupWorker();enableControls(false);status("Simulation stopped: "+data.message);
+ }
+}
+function fallback(job,c){
+ if(job!==token||!running)return;
+ mode="fallback";cleanupWorker();frames=[];$("frame").max=0;$("frame").value=0;setProgress(0);
+ status("Running in compatibility mode. The simulation will yield periodically to keep the page responsive.");
+ runSimulation(c,d=>accept(d,job),()=>job!==token||!running);
+}
+function start(){
+ stopPlay();cleanupWorker();let job=++token,c=parameters();currentConfig=c;frames=[];complete=false;startTime=performance.now();mode="worker";
+ $("pending").hidden=true;$("frame").max=0;$("frame").value=0;setProgress(0);enableControls(true);
+ $("runParams").textContent="Run: initial T = "+c.initialT.toFixed(1)+"  ·  K = "+c.latent.toFixed(1)+"  ·  anisotropy = "+c.anisotropy.toFixed(2)+"  ·  "+c.symmetry+"-fold symmetry";
+ status("Computing dendrite growth in a background worker…");
+ try{
+   const src=createStepper.toString()+"\n"+runSimulation.toString()+"\nonmessage=e=>runSimulation(e.data,d=>{if(d.type==='frame')postMessage(d,[d.p.buffer,d.T.buffer]);else postMessage(d)});";
+   workerUrl=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));worker=new Worker(workerUrl);
+   worker.onmessage=e=>accept(e.data,job);
+   worker.onerror=e=>{e.preventDefault?.();if(job===token&&running)fallback(job,c);};
+   worker.postMessage(c);
+ }catch(e){fallback(job,c);}
+}
+function cancel(){
+ if(!running)return;token++;cleanupWorker();enableControls(false);complete=false;
+ status("Cancelled"+(frames.length?" at step "+frames.at(-1).step.toLocaleString()+". Partial results remain available.":".")+" Choose parameters and run again.");
+}
+$("run").addEventListener("click",start);$("cancel").addEventListener("click",cancel);
+$("defaults").addEventListener("click",()=>{stopPlay();$("initialT").value=DEFAULT.initialT;$("latent").value=9;$("anisotropy").value=DEFAULT.anisotropy;$("symmetry").value=DEFAULT.symmetry;updateReadouts()});
+for(const id of CFG_IDS)$(id).addEventListener(id==="symmetry"?"change":"input",updateReadouts);
+$("frame").addEventListener("input",()=>{stopPlay();render()});
+$("resetFrame").addEventListener("click",()=>{stopPlay();$("frame").value=0;render()});
+$("play").addEventListener("click",()=>{
+ if(playTimer!==null){stopPlay();return;}if(frames.length<2)return;
+ if(+$("frame").value>=frames.length-1)$("frame").value=0;render();$("play").textContent="Pause";
+ playTimer=setInterval(()=>{if(+$("frame").value>=frames.length-1){stopPlay();return;}$("frame").value=+$("frame").value+1;render()},150);
+});
+window.addEventListener("pagehide",()=>{token++;cleanupWorker();stopPlay()});
+updateReadouts();setProgress(0);
+const initial=createStepper(DEFAULT).snapshot();frames=[initial];render();enableControls(false);
+// Original notebook runs the default experiment automatically on opening.
+setTimeout(start,30);
+</script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Predict Al₃Sc precipitate growth | MTRL 378</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27343c;margin:0;background:#f7f9fa}main{max-width:1180px;margin:auto;padding:22px 24px 32px}.kicker{color:#556c79;font-size:13px}h1{font-size:clamp(22px,3.2vw,29px);line-height:1.18;margin:5px 0 9px}h2{font-size:18px;margin:8px 0}p{margin:0 0 12px}.experiment{background:white;padding:18px;border:1px solid #d6e0e6;border-radius:10px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f2f6f8;border-radius:8px;padding:13px 16px}.control{flex:1 1 180px;min-width:0}.slider-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.slider-line output{font-variant-numeric:tabular-nums;font-weight:600;color:#233f52}input[type=range]{width:100%;accent-color:#377ab5;display:block;margin:7px 0 4px}.endpoints{display:flex;justify-content:space-between;font-size:12px;color:#546978}.toolbar button,select{background:#fff;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14px;color:#243847}.control select{width:100%;margin-top:3px}.toolbar button:hover{background:#e6f1f8}.state{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:12px 0 10px;padding:9px 12px;background:#f7f9fa;border-left:3px solid #377ab5;font-size:14px;font-variant-numeric:tabular-nums}.state span:empty{display:none}.two,.three,.mdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}.three,.mdgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mdgrid .full{grid-column:span 3}.plot{display:block;width:100%;height:auto}.plot text{font-family:system-ui,Arial,sans-serif;fill:#34434b}.plot .title{font-size:16px;font-weight:600}.plot .tick{font-size:13px}.plot .axis-label{font-size:14px}.plot .annotation{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}.legend{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;margin:2px 0 9px;font-size:13px}.swatch{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}.note{font-size:13px;color:#526570;margin-top:12px}.questions{margin-top:18px}.questions h2{font-size:16px;margin:0 0 5px}.questions ul{margin:0;padding-left:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2666a6;outline-offset:3px}[hidden]{display:none!important}figure{margin:0;text-align:center}figure img,canvas{width:100%;height:auto;max-width:420px;display:block;margin:auto}figure img{border:1px solid #cbd6dc}figcaption{font-size:13px;color:#526570;margin-top:5px}.bar{display:block;width:100%;height:auto}.summary{font-size:14px;margin:10px 0 0;padding:12px;background:#f7f9fa;border-radius:6px}.summary table{border-collapse:collapse;width:100%}.summary td,.summary th{padding:5px 8px;text-align:right;border-bottom:1px solid #dee6eb}.summary td:first-child,.summary th:first-child{text-align:left}.group-title{font-weight:600;color:#3e5566;margin:5px 0;text-align:center}.compact{font-size:13px}.muted{color:#526570}@media(max-width:850px){.three,.mdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mdgrid .full{grid-column:span 2}}@media(max-width:640px){main{padding:12px 9px 20px}.experiment{padding:10px 7px}.toolbar{padding:10px}.two,.three,.mdgrid{grid-template-columns:1fr;gap:4px}.mdgrid .full{grid-column:span 1}.legend{font-size:12px}} .schematic{margin-top:-5px} .chartnote{font:13px/1.4 system-ui, sans-serif;color:#526570;text-align:center;margin:0 0 4px}.diagnostics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin-top:12px;background:#f7f9fa;border-radius:6px;padding:10px 12px;font-size:13px;font-variant-numeric:tabular-nums}.diagnostics span{min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+button{font:inherit;cursor:pointer}button:disabled,input:disabled{opacity:.5;cursor:default}button.primary{background:#24577d;color:white;border-color:#24577d}button.primary:hover{background:#174369}.quiz{max-width:850px;margin:16px auto 0}.problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d6e0e6;border:1px solid #d6e0e6;border-radius:8px;overflow:hidden;margin:12px 0}.problem-grid div{padding:12px;background:white}.problem-grid span{display:block;color:#526570;font-size:13px}.problem-grid strong{font-size:23px;font-variant-numeric:tabular-nums}.answer-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:16px 0}.answer-row label{display:block;font-size:14px}.answer-row input{font:inherit;width:170px;border:1px solid #a9bcc8;border-radius:6px;padding:9px 10px}.quiz button{background:white;border:1px solid #a9bcc8;border-radius:6px;padding:9px 12px}.quiz button.primary{background:#24577d;color:white}.feedback{padding:12px;border-radius:6px;background:#eef4f7;margin:12px 0}.feedback.correct{background:#e5f2e9;color:#175c35}.feedback.error{background:#fff3e4;color:#814d1f}.solution{background:#f7f9fa;border:1px solid #d6e0e6;border-radius:8px;padding:18px}.solution h3{font-size:16px;margin:15px 0 5px}.solution h2{margin:0}.eq{font-family:Georgia,serif;font-size:17px;line-height:1.6;overflow-wrap:anywhere;margin:8px 0 13px}.solution .final{font-weight:bold;font-size:20px;color:#1c4d71}.profile-stack{display:flex;flex-direction:column;gap:0}.profile-stack svg{width:100%}.profile-stack .axisbreak{text-align:center;color:#526570;font-size:12px;margin:-3px 0 4px}.warning{color:#a23c2d;font-weight:600}.note strong{color:#34434b}@media(max-width:480px){.problem-grid strong{font-size:20px}}
+</style></head><body><main><div class="kicker">MTRL 378 · Phase Transformations · Module 2, Topic 5</div><h1>Predict Al₃Sc precipitate growth</h1><p>Calculate the final precipitate radius, enter your answer in nm, and check your prediction. A prediction within 5% of the calculated radius is accepted. Select New problem for another set of conditions.</p><section class="experiment"><div class="toolbar"><span>Practice calculation · Isolated spherical precipitate</span></div><div class="quiz"><div id="problem" class="problem-grid"></div><p class="compact">Use D₀ = 5.3 × 10<sup>−4</sup> m²/s, Q = 174 kJ/mol, and log<sub>10</sub> K = 0.1158 − 2576/T − 43018/T², where T is in kelvin.</p><div class="answer-row"><div><label for="guess">Final radius (nm)</label><input type="text" inputmode="decimal" id="guess" autocomplete="off" placeholder="Enter radius"></div><button type="button" class="primary" id="check">Check answer</button><button type="button" id="new">New problem</button></div><div id="feedback" role="status" hidden></div><div id="solution" class="solution" hidden></div><button id="hide" type="button" hidden style="margin-top:12px">Hide solution</button></div></section><p class="note">Assume quasi-steady spherical diffusion, local equilibrium at the interface, a constant far-field concentration, no Gibbs–Thomson correction and no solute depletion. Use the same material parameters as in Experiment 1.</p><noscript>Enable JavaScript to use the experiment.</noscript></main><script id="data" type="application/json">{}</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent);
+const BLUE="#2674ad",RED="#b13e52",GREEN="#27805b",PURPLE="#8755a1",ORANGE="#c17a25",GRAY="#687681",DARK="#214e78";
+const fmt=(x,n=3)=>Number(x).toFixed(n),pc=x=>fmt(x*100,1)+"%",clip=(x,a,b)=>Math.max(a,Math.min(x,b)),lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function interp(x,a,b){let j=a.findIndex(v=>v>=x);if(j<=0)return j===0?b[0]:b.at(-1);let w=(x-a[j-1])/(a[j]-a[j-1]);return b[j-1]+w*(b[j]-b[j-1]);}
+function rng(v,pad=.08){let a=v.filter(Number.isFinite),lo=Math.min(...a),hi=Math.max(...a),d=Math.max((hi-lo)*pad,.00001);return [lo-d,hi+d]}
+function ticks(lo,hi,n=5){let a=Math.min(lo,hi),b=Math.max(lo,hi),raw=(b-a)/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].find(k=>k*p>=raw)*p,o=[];for(let x=Math.ceil(a/s)*s;x<=b+s*1e-8;x+=s)o.push(+x.toPrecision(8));return o}
+function text(x,y,s,cls="tick",anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
+function line(x1,y1,x2,y2,c="#dce4e9",w=1,dash="",alpha=1){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+function rect(x,y,w,h,c,extra=""){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+extra+'/>'}
+function plot(id,opt){
+ let {xr,yr,title="",xl="",yl="",xt=null,yt=null}=opt,el=$(id),[,,W,H]=el.getAttribute("viewBox").split(/\s+/).map(Number),l=77,r=W-20,t=title?35:20,b=H-57,
+ X=x=>l+(r-l)*(x-xr[0])/(xr[1]-xr[0]),Y=y=>b-(b-t)*(y-yr[0])/(yr[1]-yr[0]);
+ let o=text((l+r)/2,18,title,"title")+rect(l,t,r-l,b-t,"#fff")+'<defs><clipPath id="clip-'+id+'">'+rect(l,t,r-l,b-t,"white")+'</clipPath></defs>';
+ function grid(){for(let x of xt||ticks(...xr)){o+=line(X(x),t,X(x),b)+text(X(x),b+19,x)}
+ for(let y of yt||ticks(...yr)){o+=line(l,Y(y),r,Y(y))+text(l-8,Y(y)+4,y,"tick","end")}
+ o+=line(l,t,l,b,"#81939e",1.2)+line(l,b,r,b,"#81939e",1.2)+text((l+r)/2,H-10,xl,"axis-label")+'<text transform="translate(18 '+(t+b)/2+') rotate(-90)" class="axis-label" text-anchor="middle">'+esc(yl)+'</text>';
+ o+='<g clip-path="url(#clip-'+id+')">';}
+ function curve(points,c=BLUE,w=2.5,dash="",alpha=1){let d="",start=true;for(let p of points){if(!p||!p.every(Number.isFinite)){start=true;continue}d+=(start?"M":" L")+X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(2);start=false;}o+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+alpha+'"/>'}
+ function v(x,c=GRAY,d="5 4"){o+=line(X(x),t,X(x),b,c,1.4,d)}
+ function h(y,c=GRAY,d="5 4"){o+=line(l,Y(y),r,Y(y),c,1.4,d)}
+ function dot(x,y,c=BLUE,rad=4,stroke="#fff"){o+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+rad+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="1.2"/>'}
+ function label(x,y,s,c="#34434b",anchor="middle"){o+=text(X(x),Y(y),s,"annotation",anchor,'style="fill:'+c+'"')}
+ function band(x,lo,hi,c){let p=x.map((v,i)=>[X(v),Y(lo[i])]).concat(x.map((v,i)=>[X(v),Y(hi[i])]).reverse());o+='<polygon points="'+p.map(v=>v.join(",")).join(" ")+'" fill="'+c+'" opacity=".15"/>'}
+ function shade(x1,x2,c,alpha=.12){o+=rect(X(Math.min(x1,x2)),t,Math.abs(X(x2)-X(x1)),b-t,c,'opacity="'+alpha+'"')}
+ function area(points,c=BLUE,baseline=0,alpha=.13){if(!points.length)return;let a=[[points[0][0],baseline],...points,[points.at(-1)[0],baseline]];o+='<polygon points="'+a.map(v=>X(v[0])+","+Y(v[1])).join(" ")+'" fill="'+c+'" opacity="'+alpha+'"/>'}
+ function finish(){el.innerHTML=o+'</g>'}
+ return {grid,curve,v,h,dot,label,band,area,shade,finish,X,Y}
+}
+function value(id,output,val){$(output).textContent=val;$(id).setAttribute("aria-valuetext",val)}
+function play(slider,button,render,delay=150){let timer=null;let stop=()=>{if(timer!==null)clearInterval(timer);timer=null;$(button).textContent="Play"};$(button).addEventListener("click",()=>{if(timer!==null){stop();return}if(+$(slider).value>=+$(slider).max)$(slider).value=0;render();$(button).textContent="Pause";timer=setInterval(()=>{if(+$(slider).value>=+$(slider).max){stop();return}$(slider).value=+$(slider).value+1;render()},delay)});return stop;}
+function points(x,y){return x.map((v,i)=>[v,y[i]])}
+// M2T5: analytical models from M2T5_Spherical_Moving_Interfaces_AlSc_Reviewed.ipynb.
+const ALSC={D0:5.3e-4,Q:174000,Rg:8.314,xb:.25,R0:2};
+function bisectIncreasing(fn,lo,hi){
+ for(let i=0;i<64;i++){let mid=(lo+hi)/2;if(fn(mid)>0)hi=mid;else lo=mid;}
+ return (lo+hi)/2;
+}
+function alscProperties(T_C,x0_atpct){
+ const TK=T_C+273.15,x0=x0_atpct/100;
+ const K=10**(.1158-2576/TK-43018/TK**2);
+ const xR=bisectIncreasing(x=>x*(1-x)**3-K,0,.1);
+ const D=ALSC.D0*Math.exp(-ALSC.Q/(ALSC.Rg*TK));
+ const omega=(x0-xR)/(ALSC.xb-xR);
+ return {T_C,TK,x0,x0_atpct,K,xR,D,omega,grows:omega>0};
+}
+function alscRadius(p,h,R0=ALSC.R0){
+ return Math.sqrt(Math.max(0,(R0*1e-9)**2+2*p.D*h*3600*p.omega))*1e9;
+}
+function alscMatrix(p,r,R){return p.x0-(p.x0-p.xR)*R/Math.max(r,R)}
+const FE={T:1173.15,P:101325,Rg:8.314,K:.55,D:7.7e-5,c:5700/.07184};
+FE.Ctot=FE.P/(FE.Rg*FE.T);FE.Ci=FE.Ctot/(1+FE.K);
+FE.ymin=1/(1+FE.K);
+function feProperties(radius,y){
+ const Cs=y*FE.Ctot,delta=Cs-FE.Ci;
+ return {radius,y,Cs,delta,tfull:delta>0?FE.c*(radius*1e-3)**2/(6*FE.D*delta):null};
+}
+function feCoreFraction(f){
+ if(f<=0)return 1;if(f>=1)return 0;
+ return bisectIncreasing(u=>f-(1-u)**2*(1+2*u),0,1);
+}
+function feState(p,f){
+ const u=feCoreFraction(f);
+ return {u,rc:u*p.radius,X:1-u**3,minutes:f*p.tfull/60};
+}
+function feHydrogen(p,u,r){
+ // Valid only for an existing shell and reaction front, u*R <= r <= R.
+ const R=p.radius,rc=u*R;
+ return p.Cs-p.delta*((1/r-1/R)/(1/rc-1/R));
+}
+if(typeof module!=="undefined")module.exports={ALSC,FE,alscProperties,alscRadius,alscMatrix,feProperties,feCoreFraction,feState,feHydrogen};
+let q;
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+const sci=(v,n=3)=>{if(v===0)return'0';let [a,b]=v.toExponential(n-1).split('e');return a+' × 10<sup>'+Number(b)+'</sup>'};
+function hide(){
+ $('feedback').hidden=true;$('feedback').textContent='';$('solution').hidden=true;$('solution').innerHTML='';$('hide').hidden=true;
+}
+function problem(){
+ let previous=q;
+ do{
+  const T=choose([300,325,350,375,400,425,450]),x=choose([.08,.10,.12,.15,.18,.20,.24]),R0=choose([2,3,4,5,6,8]),h=choose([2,4,6,8,12,16,24,36]);
+  const p=alscProperties(T,x);q={...p,R0,h,R:alscRadius(p,h,R0)};
+ }while(!q.grows||(previous&&q.T_C===previous.T_C&&q.x0===previous.x0&&q.R0===previous.R0&&q.h===previous.h));
+ const cells=[['Initial radius',q.R0+' nm'],['Aging temperature',q.T_C+' °C'],['Matrix Sc concentration',fmt(q.x0_atpct,2)+' at.%'],['Aging time',q.h+' h']];
+ $('problem').innerHTML=cells.map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
+ $('guess').value='';hide();
+}
+function feedback(msg,cls){$('feedback').className='feedback '+cls;$('feedback').textContent=msg;$('feedback').hidden=false}
+function checkAnswer(){
+ const s=$('guess').value.trim();
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)){hide();feedback('Please enter a numerical radius in nm.','error');return}
+ const guess=Number(s);
+ if(!Number.isFinite(guess)||guess<=0){hide();feedback('Please enter a positive, finite radius in nm.','error');return}
+ const err=Math.abs(guess-q.R)/q.R,ok=err<=.05+1e-14;
+ feedback(ok?'Correct! Your prediction of '+fmt(guess,2)+' nm is within 5% of '+fmt(q.R,2)+' nm.':'Not quite. Your prediction was '+fmt(guess,2)+' nm; the calculated radius is '+fmt(q.R,2)+' nm (relative error '+fmt(100*err,1)+'%).',ok?'correct':'error');
+ $('solution').innerHTML='<h2>Worked solution</h2>'+
+ '<h3>1. Convert temperature, time and composition</h3><p class="eq">T = '+fmt(q.TK,2)+' K; t = '+q.h*3600+' s; x₀ = '+fmt(q.x0,5)+'; R₀ = '+q.R0+' × 10<sup>−9</sup> m.</p>'+
+ '<h3>2. Calculate the Sc diffusivity</h3><p class="eq">D = D₀ exp(−Q/R<sub>g</sub>T) = 5.3 × 10<sup>−4</sup> exp[−174000/(8.314 × '+fmt(q.TK,2)+')]<br>D = '+sci(q.D)+' m²/s</p>'+
+ '<h3>3. Determine the equilibrium interface composition</h3><p class="eq">K = 10<sup>0.1158 − 2576/T − 43018/T²</sup> = '+sci(q.K)+'<br>Solve x<sub>R</sub>(1 − x<sub>R</sub>)³ = K for the dilute Al-rich root.<br>x<sub>R</sub> = '+sci(q.xR)+' ('+fmt(100*q.xR,4)+' at.% Sc)</p>'+
+ '<h3>4. Calculate the final radius</h3><p class="eq">dR/dt = (D/R)(x₀ − x<sub>R</sub>)/(x<sub>β</sub> − x<sub>R</sub>)</p><p>For constant temperature and concentrations, integrate from R₀ to R using x<sub>β</sub> = 0.25:</p><p class="eq">R² = R₀² + 2Dt (x₀ − x<sub>R</sub>)/(x<sub>β</sub> − x<sub>R</sub>)<br>R² = ('+q.R0+' × 10<sup>−9</sup>)² + 2('+sci(q.D)+')('+q.h*3600+') × ('+fmt(q.x0,5)+' − '+sci(q.xR)+')/(0.25 − '+sci(q.xR)+') m²</p><p class="final">R = '+fmt(q.R,2)+' nm</p><p>Remember: this is the precipitate radius, not its diameter.</p>';
+ $('solution').hidden=false;$('hide').hidden=false;
+}
+$('check').addEventListener('click',checkAnswer);
+$('new').addEventListener('click',problem);
+$('hide').addEventListener('click',hide);
+$('guess').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+problem();
+})();</script></body></html>
